@@ -13,54 +13,7 @@ class Desa extends Component
 
     private function getDesaQuery()
     {
-        $user = Auth::user();
-
-        // SUPERADMIN
-        if ($user->peran === 'SUPERADMIN') {
-            return ModelsDesa::query();
-        }
-
-        $aksesPengguna = $user->ms_akses_pengguna;
-
-        if ($aksesPengguna->isEmpty()) {
-            return ModelsDesa::query()->whereRaw('1 = 0');
-        }
-
-        // Memiliki akses seluruh daerah
-        if ($aksesPengguna->contains('scope_type', 'daerah')) {
-            return ModelsDesa::query();
-        }
-
-        $query = ModelsDesa::query();
-
-        $query->where(function ($q) use ($aksesPengguna) {
-
-            foreach ($aksesPengguna as $akses) {
-
-                switch ($akses->scope_type) {
-
-                    // akses desa -> desa tersebut
-                    case 'desa':
-
-                        $q->orWhere('ms_desa_id', $akses->scope_id);
-
-                        break;
-
-                    // akses kelompok -> desa dari kelompok tersebut
-                    case 'kelompok':
-
-                        $q->orWhereIn(
-                            'ms_desa_id', Kelompok::query()
-                            ->where('ms_kelompok_id', $akses->scope_id)
-                            ->pluck('ms_desa_id')
-                        );
-
-                        break;
-                }
-            }
-        });
-
-        return $query;
+        return ModelsDesa::query();
     }
 
     public function mount()
