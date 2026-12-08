@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Administrasi\Generus;
 
 use App\Exports\ExportGenerus;
+use App\Http\Livewire\Concerns\AuthorizesDataScope;
 use App\Models\Generus;
 use App\Models\Kelompok;
 use Maatwebsite\Excel\Facades\Excel;
@@ -11,6 +12,7 @@ use Livewire\WithPagination;
 
 class Index extends Component
 {
+    use AuthorizesDataScope;
     use WithPagination;
 
     protected $paginationTheme = 'bootstrap';
@@ -36,13 +38,37 @@ class Index extends Component
         $this->activeTab = $tab;
     }
 
+    public function updating($property)
+    {
+        if ($property !== 'page') {
+            $this->resetPage();
+        }
+    }
+
+    public function resetFilter()
+    {
+        $this->search = '';
+        $this->gender = '';
+        $this->status_generus = 'sambung';
+        $this->jenjangUsia = '';
+        $this->activeTab = 'semua';
+        $this->resetPage();
+    }
+
     /**
      * Terima parameter dari @livewire('parameter.desa')
      */
     public function parameterUpdated($desaId)
     {
+        $this->ensureDesaAccessible($desaId);
+
         $this->selectedDesa = $desaId;
         $this->activeTab = 'semua';
+    }
+
+    public function updatedSelectedDesa()
+    {
+        $this->ensureDesaAccessible($this->selectedDesa);
     }
 
     public function getKelompokProperty()
@@ -51,7 +77,10 @@ class Index extends Component
             return collect();
         }
 
-        return Kelompok::where('ms_desa_id', $this->selectedDesa)
+        $this->ensureDesaAccessible($this->selectedDesa);
+
+        return Kelompok::accessibleBy(auth()->user())
+            ->where('ms_desa_id', $this->selectedDesa)
             ->orderBy('nama_kelompok')
             ->get();
     }
@@ -68,6 +97,8 @@ class Index extends Component
             return Generus::query()->whereRaw('1 = 0');
         }
 
+        $this->ensureDesaAccessible($this->selectedDesa);
+
         $query = Generus::with('ms_kelompok.ms_desa')
             ->whereHas('ms_kelompok', function ($q) {
                 $q->where('ms_desa_id', $this->selectedDesa);
@@ -75,8 +106,10 @@ class Index extends Component
 
 
         // Search
-        if ($this->search) {
-            $query->where('nama_generus', 'like', '%' . $this->search . '%');
+        $search = trim((string) $this->search);
+
+        if ($search !== '') {
+            $query->where('nama_generus', 'like', '%' . $search . '%');
         }
 
         // Status

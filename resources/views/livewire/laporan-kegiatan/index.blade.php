@@ -1,13 +1,13 @@
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden" id="kegiatanGenerusList">
+<div class="card shadow-sm rounded-4 overflow-hidden" id="kegiatanGenerusList">
     {{-- HEADER --}}
     <div class="card-header bg-white border-0 p-4">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
             {{-- TITLE --}}
             <div>
                 <div class="d-flex align-items-center gap-3">
-                    <div class="avatar-sm">
-                        <div class="avatar-title bg-primary-subtle text-primary rounded-circle fs-20">
-                            <i class="ri-calendar-event-line">
+                    <div class="avatar-sm flex-shrink-0">
+                        <div class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                            <i class="ri-calendar-event-line fs-18">
                             </i>
                         </div>
                     </div>
@@ -16,7 +16,7 @@
                         <h5 class="fw-bold mb-1">
                             Laporan Kegiatan Generasi Penerus
                         </h5>
-                        <small>
+                        <small class="text-muted">
                             Kelola laporan kegiatan generus 
                         </small>
                     </div>
@@ -49,7 +49,7 @@
                     Cari Kegiatan
                 </label>
                 <div class="search-box">
-                    <input type="text" class="form-control" placeholder="Cari nama kegiatan..."
+                    <input type="text" class="form-control rounded-3" placeholder="Cari nama kegiatan..."
                         wire:model.debounce.500ms="search">
                     <i class="ri-search-line search-icon">
                     </i>
@@ -60,7 +60,7 @@
                 <label class="form-label fw-semibold">
                     Tipe Kegiatan
                 </label>
-                <select class="form-select" wire:model="tipeKegiatan">
+                <select class="form-select rounded-3" wire:model="tipeKegiatan">
                     <option value="">
                         Semua Kegiatan
                     </option>
@@ -80,7 +80,7 @@
                 <label class="form-label fw-semibold">
                     Kelompok
                 </label>
-                <select class="form-select" wire:model="ms_kelompok_id">
+                <select class="form-select rounded-3" wire:model="ms_kelompok_id">
                     <option value="">
                         Semua Kelompok
                     </option>
@@ -96,7 +96,7 @@
                 <label class="form-label fw-semibold">
                     Jenjang Usia
                 </label>
-                <select class="form-select" wire:model="jenjangUsia">
+                <select class="form-select rounded-3" wire:model="jenjangUsia">
                     <option value="">
                         Semua Jenjang
                     </option>
@@ -126,9 +126,12 @@
                     </div>
                     <input type="date" class="form-control rounded-3" wire:model="endDate" value="{{ $endDate }}">
                     <button type="button" class="btn btn-soft-secondary btn-icon rounded-circle flex-shrink-0"
-                        wire:click="resetTanggal" title="Reset Tanggal">
-                        <i class="ri-refresh-line">
+                        wire:click="resetTanggal" wire:loading.attr="disabled" wire:target="resetTanggal"
+                        title="Reset Tanggal">
+                        <i class="ri-refresh-line" wire:loading.remove wire:target="resetTanggal">
                         </i>
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"
+                            wire:loading wire:target="resetTanggal"></span>
                     </button>
                 </div>
             </div>
@@ -136,7 +139,18 @@
     </div>
 
     {{-- TABLE --}}
-    <div class="card-body pt-3">
+    <div class="card-body pt-3 position-relative">
+        <div wire:loading.flex
+            wire:target="search, tipeKegiatan, ms_kelompok_id, jenjangUsia, startDate, endDate, resetTanggal, setParameterDesa, gotoPage, nextPage, previousPage"
+            class="position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center bg-white bg-opacity-75"
+            style="z-index: 5;">
+            <div class="text-center">
+                <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                <div class="text-muted fs-13 mt-2">
+                    Memuat data...
+                </div>
+            </div>
+        </div>
         <div class="table-responsive">
             <table id="Laporan" class="table table-hover align-middle table-nowrap mb-0">
                 <thead class="table-light">
@@ -148,7 +162,7 @@
                         <th>Peserta</th>
                         <th class="text-center">Presensi</th>
                         <th class="text-center">Infaq</th>
-                        <th class="text-center" width="170">Aksi</th>
+                        <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -289,36 +303,70 @@
 
                         {{-- AKSI --}}
                         <td>
-                            <div class="d-flex justify-content-center gap-2">
+                            <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+
                                 {{-- DETAIL --}}
-                                <a href="#ModalDetailKegiatan" data-bs-toggle="modal" class="btn btn-soft-primary btn-sm rounded-pill px-3"
-                                    title="Detail Kegiatan" wire:click.prevent="$emit('KegiatanDetail', {{ $item->ms_kegiatan_generus_id }})">
+                                <a href="#ModalDetailKegiatan"
+                                    data-bs-toggle="modal"
+                                    class="btn btn-soft-primary btn-sm rounded-pill px-3"
+                                    title="Detail Kegiatan"
+                                    wire:click.prevent="$emit('KegiatanDetail', {{ $item->ms_kegiatan_generus_id }})">
                                     <i class="ri-eye-line me-1"></i>
                                     Detail
                                 </a>
-                                {{-- REPORT --}}
+
+                                {{-- LAPORAN RUTIN --}}
                                 @if($item->tipe_kegiatan === 'rutin')
-                                    <a href="javascript:void(0)" data-bs-toggle="offcanvas" class="btn btn-primary btn-sm rounded-pill px-3"
-                                        data-bs-target="#offcanvasLaporanRutin" aria-controls="offcanvasLaporanRutin" title="Laporan Kegiatan"
+                                    <a href="javascript:void(0)"
+                                        data-bs-toggle="offcanvas"
+                                        data-bs-target="#offcanvasLaporanRutin"
+                                        aria-controls="offcanvasLaporanRutin"
+                                        class="btn btn-primary btn-sm rounded-pill px-3"
+                                        title="Laporan Kegiatan"
                                         wire:click.prevent="$emit('ReportRutin', {{ $item->ms_kegiatan_generus_id }}, {{ $ms_desa_id }})">
-                                        <i class="ri-file-chart-line"></i>
+                                        <i class="ri-file-chart-line me-1"></i>
                                         Laporan
                                     </a>
+
+                                {{-- LAPORAN KHUSUS --}}
                                 @elseif($item->tipe_kegiatan === 'khusus')
-                                    <a href="javascript:void(0)" data-bs-toggle="offcanvas" class="btn btn-primary btn-sm rounded-pill px-3"
-                                        data-bs-target="#offcanvasLaporanKhusus" aria-controls="offcanvasLaporanKhusus" title="Laporan Kegiatan"
+                                    <a href="javascript:void(0)"
+                                        data-bs-toggle="offcanvas"
+                                        data-bs-target="#offcanvasLaporanKhusus"
+                                        aria-controls="offcanvasLaporanKhusus"
+                                        class="btn btn-primary btn-sm rounded-pill px-3"
+                                        title="Laporan Kegiatan"
                                         wire:click.prevent="$emit('ReportKhusus', {{ $item->ms_kegiatan_generus_id }}, {{ $ms_desa_id }})">
-                                        <i class="ri-file-chart-line"></i>
+                                        <i class="ri-file-chart-line me-1"></i>
                                         Laporan
                                     </a>
+
+                                {{-- LAPORAN EVENT --}}
                                 @else
-                                    <a href="javascript:void(0)" data-bs-toggle="offcanvas" class="btn btn-primary btn-sm rounded-pill px-3"
-                                        data-bs-target="#offcanvasLaporanEvent" aria-controls="offcanvasLaporanEvent" title="Laporan Kegiatan"
+                                    <a href="javascript:void(0)"
+                                        data-bs-toggle="offcanvas"
+                                        data-bs-target="#offcanvasLaporanEvent"
+                                        aria-controls="offcanvasLaporanEvent"
+                                        class="btn btn-primary btn-sm rounded-pill px-3"
+                                        title="Laporan Kegiatan"
                                         wire:click.prevent="$emit('ReportEvent', {{ $item->ms_kegiatan_generus_id }}, {{ $ms_desa_id }})">
-                                        <i class="ri-file-chart-line"></i>
+                                        <i class="ri-file-chart-line me-1"></i>
                                         Laporan
+                                    </a>
+
+                                    {{-- REKAP GLOBAL --}}
+                                    <a href="javascript:void(0)"
+                                        data-bs-toggle="offcanvas"
+                                        data-bs-target="#offcanvasLaporanEventGlobal"
+                                        aria-controls="offcanvasLaporanEventGlobal"
+                                        class="btn btn-soft-success btn-sm rounded-pill px-3"
+                                        title="Rekap Global"
+                                        wire:click.prevent="$emit('ReportEventGlobal', {{ $item->ms_kegiatan_generus_id }}, {{ $ms_desa_id }})">
+                                        <i class="ri-bar-chart-box-line me-1"></i>
+                                        Rekap
                                     </a>
                                 @endif
+
                             </div>
                         </td>
                     </tr>
@@ -327,7 +375,7 @@
                         <td colspan="8" class="text-center py-5">
                             <div class="d-flex flex-column align-items-center">
                                 <div class="avatar-md mb-3">
-                                    <div class="avatar-title bg-light text-muted rounded-circle fs-2">
+                                    <div class="avatar-title bg-light text-muted rounded-circle fs-24">
                                         <i class="ri-calendar-event-line"></i>
                                     </div>
                                 </div>

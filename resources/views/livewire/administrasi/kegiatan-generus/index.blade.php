@@ -6,8 +6,8 @@
             <div>
                 <div class="d-flex align-items-center gap-3">
                     <div class="avatar-sm">
-                        <div class="avatar-title bg-primary-subtle text-primary rounded-circle fs-20">
-                            <i class="ri-calendar-event-line">
+                        <div class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                            <i class="ri-calendar-event-line fs-18">
                             </i>
                         </div>
                     </div>
@@ -16,7 +16,7 @@
                         <h5 class="fw-bold mb-1">
                             Kegiatan Generasi Penerus
                         </h5>
-                        <small>
+                        <small class="text-muted">
                             Kelola data kegiatan generus sesuai jenjang usia
                         </small>
                     </div>
@@ -44,7 +44,7 @@
     <div class="card-body border-top border-bottom bg-light-subtle">
         <div class="row g-3 align-items-end">
             {{-- SEARCH --}}
-            <div class="col-12 col-lg-6 col-xxl-3">
+            <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
                 <label class="form-label fw-semibold">
                     Cari Kegiatan
                 </label>
@@ -56,7 +56,7 @@
                 </div>
             </div>
             {{-- TIPE --}}
-            <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+            <div class="col-6 col-md-3 col-lg-2 col-xxl-2">
                 <label class="form-label fw-semibold">
                     Tipe Kegiatan
                 </label>
@@ -76,7 +76,7 @@
                 </select>
             </div>
             {{-- KELOMPOK --}}
-            <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+            <div class="col-6 col-md-3 col-lg-2 col-xxl-2">
                 <label class="form-label fw-semibold">
                     Kelompok
                 </label>
@@ -92,7 +92,7 @@
                 </select>
             </div>
             {{-- JENJANG --}}
-            <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+            <div class="col-6 col-md-3 col-lg-2 col-xxl-2">
                 <label class="form-label fw-semibold">
                     Jenjang Usia
                 </label>
@@ -115,20 +115,22 @@
                 </select>
             </div>
             {{-- PERIODE --}}
-            <div class="col-12 col-xl-8 col-xxl-3">
+            <div class="col-12 col-lg-6 col-xxl-3">
                 <label class="form-label fw-semibold">
                     Periode
                 </label>
                 <div class="d-flex align-items-center gap-2">
-                    <input type="date" class="form-control rounded-3" wire:model="startDate" value="{{ $startDate }}">
+                    <input type="date" class="form-control rounded-3" wire:model="startDate">
                     <div class="text-muted flex-shrink-0">
                         —
                     </div>
-                    <input type="date" class="form-control rounded-3" wire:model="endDate" value="{{ $endDate }}">
+                    <input type="date" class="form-control rounded-3" wire:model="endDate">
                     <button type="button" class="btn btn-soft-secondary btn-icon rounded-circle flex-shrink-0"
-                        wire:click="resetTanggal" title="Reset Tanggal">
-                        <i class="ri-refresh-line">
-                        </i>
+                        wire:click="resetFilter" wire:loading.attr="disabled" wire:target="resetFilter"
+                        title="Reset semua filter" aria-label="Reset semua filter">
+                        <i class="ri-refresh-line" wire:loading.remove wire:target="resetFilter"></i>
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"
+                            wire:loading wire:target="resetFilter"></span>
                     </button>
                 </div>
             </div>
@@ -136,36 +138,36 @@
     </div>
 
     {{-- TABLE --}}
-    <div class="card-body pt-3">
+    <div class="card-body pt-3 position-relative">
+        <div wire:loading.flex
+            class="position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center bg-white bg-opacity-75"
+            style="z-index: 5;">
+            <div class="text-center">
+                <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                <div class="text-muted fs-13 mt-2">
+                    Memuat data...
+                </div>
+            </div>
+        </div>
         <div class="table-responsive">
             <table id="Laporan" class="table table-hover align-middle table-nowrap mb-0">
                 <thead class="table-light">
                     <tr class="text-uppercase fw-semibold">
                         <th class="text-center" width="50">No</th>
-                        <th class="text-center" width="50">Hapus</th>
                         <th>Jadwal</th>
                         <th>Kegiatan</th>
                         <th>Peserta</th>
                         <th>Level</th>
                         <th>Tempat</th>
-                        <th class="text-center" width="170">Aksi</th>
+                        <th class="text-center" width="240">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($listKegiatan as $index => $item)
-                    <tr class="fw-semibold">
+                    <tr class="fw-semibold" wire:key="kegiatan-{{ $item->ms_kegiatan_generus_id }}">
                         {{-- NO --}}
                         <td class="text-muted text-center">
                             {{ $listKegiatan->firstItem() + $index }}
-                        </td>
-                        <td class="text-center">
-                            {{-- DELETE --}}
-                            <a href="#ModalDeleteKegiatan" data-bs-toggle="modal" wire:click.prevent="$emit('KegiatanDelete', {{ $item->ms_kegiatan_generus_id }})"
-                                class="btn btn-soft-danger btn-sm rounded-pill px-3 {{ $item->status === 'selesai' ? 'disabled opacity-50' : '' }}"
-                                title="Hapus Kegiatan">
-                                <i class="ri-delete-bin-5-line me-1"></i>
-                                Hapus
-                            </a>
                         </td>
                         {{-- JADWAL --}}
                         <td>
@@ -284,12 +286,21 @@
                                     <i class="ri-pencil-line me-1"></i>
                                     Edit
                                 </a>
+
+                                {{-- DELETE --}}
+                                <a href="#ModalDeleteKegiatan" data-bs-toggle="modal"
+                                    class="btn btn-soft-danger btn-sm rounded-pill px-3 {{ $item->status === 'selesai' ? 'disabled opacity-50' : '' }}"
+                                    wire:click.prevent="$emit('KegiatanDelete', {{ $item->ms_kegiatan_generus_id }})"
+                                    title="Hapus Kegiatan">
+                                    <i class="ri-delete-bin-5-line me-1"></i>
+                                    Hapus
+                                </a>
                             </div>
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8" class="text-center py-5">
+                        <td colspan="7" class="text-center py-5">
                             <div class="d-flex flex-column align-items-center">
                                 <div class="avatar-md mb-3">
                                     <div class="avatar-title bg-light text-muted rounded-circle fs-2">
@@ -436,7 +447,7 @@
 
                 var data = [];
                 // Kolom yang ingin diexport 
-                var exportCols = [0,2,3,4,5,6];
+                var exportCols = [0,1,2,3,4,5];
 
                 // Ambil header
                 var headers = [];

@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Administrasi\KegiatanGenerus;
 
+use App\Http\Livewire\Concerns\AuthorizesDataScope;
 use App\Models\KegiatanGenerus;
 use App\Models\Kelompok;
 use Livewire\Component;
@@ -9,6 +10,7 @@ use Livewire\WithPagination;
 
 class Index extends Component
 {
+    use AuthorizesDataScope;
     use WithPagination;
 
     protected $paginationTheme = 'bootstrap';
@@ -68,9 +70,21 @@ class Index extends Component
 
     public function setParameterDesa($desaId)
     {
+        $this->ensureDesaAccessible($desaId);
+
         $this->ms_desa_id = $desaId;
         $this->ms_kelompok_id = null;
         $this->loadKelompok();
+    }
+
+    public function updatedMsDesaId()
+    {
+        $this->ensureDesaAccessible($this->ms_desa_id);
+    }
+
+    public function updatedMsKelompokId()
+    {
+        $this->ensureKelompokAccessible($this->ms_kelompok_id);
     }
 
     public function loadKelompok()
@@ -80,23 +94,31 @@ class Index extends Component
             return;
         }
 
-        $this->listKelompok = Kelompok::where('ms_desa_id', $this->ms_desa_id)
+        $this->ensureDesaAccessible($this->ms_desa_id);
+
+        $this->listKelompok = Kelompok::accessibleBy(auth()->user())
+            ->where('ms_desa_id', $this->ms_desa_id)
             ->orderBy('nama_kelompok')
             ->get();
     }
 
-    public function resetTanggal()
+    public function resetFilter()
     {
-        // $this->startDate = now()->format('Y-m-d');
-        $this->startDate = now()->startOfMonth()->format('Y-m-d');
-        $this->endDate   = now()->endOfMonth()->format('Y-m-d');
+        $this->search = '';
+        $this->tipeKegiatan = '';
+        $this->ms_kelompok_id = null;
+        $this->jenjangUsia = null;
+        $this->startDate = null;
+        $this->endDate = null;
 
-        $this->loadKelompok();
-        $this->dispatchBrowserEvent('alertify-success', ['message' => 'Memperbarui...']);
+        $this->resetPage();
     }
 
     public function getQueryProperty()
     {
+        $this->ensureDesaAccessible($this->ms_desa_id);
+        $this->ensureKelompokAccessible($this->ms_kelompok_id);
+
         $query = KegiatanGenerus::query()
             ->with(['ms_desa', 'ms_kelompok.ms_desa']);
 
@@ -108,9 +130,7 @@ class Index extends Component
         // VISIBILITY RULE
         $query->where(function ($q) {
 
-            $q->where('scope', 'daerah');
-
-            $q->orWhere(function ($qq) {
+            $q->where(function ($qq) {
                 $qq->where('scope', 'desa')
                     ->where('ms_desa_id', $this->ms_desa_id);
             });
@@ -131,6 +151,10 @@ class Index extends Component
                     });
                 }
             });
+
+            if ($this->hasDaerahAccess()) {
+                $q->orWhere('scope', 'daerah');
+            }
         });
 
         // FILTER TANGGAL

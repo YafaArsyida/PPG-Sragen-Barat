@@ -13,15 +13,24 @@
                 <h5 class="fw-bold mb-1">
                     {{$kegiatan->nama_kegiatan ?? '-'}}
                 </h5>
-                <small>
+                <small class="text-muted">
                     Rekap kehadiran, izin, dan alfa peserta kegiatan generus
                 </small>
             </div>
         </div>
-        <button type="button" class="btn btn-light btn-icon rounded-circle shadow-none" data-bs-dismiss="offcanvas">
-            <i class="ri-close-line fs-18">
-            </i>
-        </button>
+        <div class="d-flex align-items-center gap-2">
+            @if($kegiatan)
+            <a href="{{ route('operasional.laporan-kegiatan.cetak-event', ['kegiatan' => $kegiatan->getKey()]) }}"
+                target="_blank" class="btn btn-danger rounded-pill px-3">
+                <i class="ri-printer-line me-1"></i>
+                Cetak PDF
+            </a>
+            @endif
+            <button type="button" class="btn btn-light btn-icon rounded-circle shadow-none" data-bs-dismiss="offcanvas">
+                <i class="ri-close-line fs-18">
+                </i>
+            </button>
+        </div>
     </div>
     {{-- BODY --}}
     <div class="offcanvas-body">
@@ -30,7 +39,6 @@
             <div class="col-xxl-12 col-lg-12">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                     <div class="card-body">
-                        {{-- HEADER --}}
                         <div class="text-center mb-2">
                             <h5 class="fw-bold mb-1 text-uppercase">
                                 {{ $kegiatan->nama_kegiatan }}
