@@ -144,6 +144,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/administrasi/akun-generus', [AkunGenerus::class, 'index'])
             ->name('administrasi.akun-generus');
 
+        Route::get('/administrasi/akun-generus/cetak-kredensial', [AkunGenerus::class, 'cetakKredensial'])
+            ->name('administrasi.akun-generus.cetak-kredensial');
+
         Route::get('/operasional/laporan-kegiatan', [OperasionalKegiatanGenerus::class, 'kegiatan'])
             ->name('operasional.laporan-kegiatan');
 

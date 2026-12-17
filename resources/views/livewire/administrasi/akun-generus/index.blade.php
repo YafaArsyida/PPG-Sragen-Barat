@@ -158,6 +158,16 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="{{ route('administrasi.akun-generus.cetak-kredensial', array_filter([
+                        'desa' => $selectedDesa,
+                        'kelompok' => $selectedKelompok,
+                        'search' => trim($search),
+                        'status' => $statusAkun,
+                    ], fn ($value) => $value !== '' && $value !== null)) }}"
+                        target="_blank" rel="noopener" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                        <i class="ri-file-pdf-line me-1"></i>
+                        Cetak PDF
+                    </a>
                     <button type="button" class="btn btn-primary rounded-pill px-4 shadow-sm"
                         data-bs-toggle="modal" data-bs-target="#ModalKredensialGenerus"
                         wire:click="$emit('prepareGenerateAll')" wire:loading.attr="disabled"

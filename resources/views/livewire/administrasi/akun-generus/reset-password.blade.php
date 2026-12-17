@@ -28,7 +28,7 @@
                         </h3>
                         <p class="text-muted mb-0 lh-lg px-lg-4">
                             Password untuk <span class="fw-semibold text-dark">{{ $resetTargetName ?: 'Generus ini' }}</span>
-                            akan diganti dengan password acak baru. Username dan data Generus tidak berubah.
+                            akan diganti dengan password default <strong>123456</strong>. Username dan data Generus tidak berubah.
                         </p>
                     </div>
                     <div class="alert alert-warning border-0 rounded-4 text-start d-flex align-items-start mb-4">
@@ -36,8 +36,8 @@
                         <div>
                             <div class="fw-semibold mb-1">Perhatian</div>
                             <small class="text-muted">
-                                Generus perlu menggunakan password baru untuk login. Password baru hanya
-                                ditampilkan setelah proses reset berhasil.
+                                Generus dapat login dengan password <strong>123456</strong> dan wajib mengganti
+                                password saat login berikutnya. Password hanya ditampilkan setelah proses reset berhasil.
                             </small>
                         </div>
                     </div>
@@ -80,8 +80,8 @@
                     <div class="alert alert-warning border-0 rounded-4 d-flex align-items-start mb-3">
                         <div class="me-3 fs-3"><i class="ri-error-warning-line"></i></div>
                         <div>
-                            <div class="fw-semibold mb-1">Password hanya ditampilkan sekali</div>
-                            <small class="text-muted">Salin atau unduh kredensial sebelum menutup jendela.</small>
+                            <div class="fw-semibold mb-1">Password default: 123456</div>
+                            <small class="text-muted">Salin, unduh, atau cetak kredensial sebelum menutup jendela. Generus wajib mengganti password saat login berikutnya.</small>
                         </div>
                     </div>
                     <div class="table-responsive border rounded-3">
@@ -90,7 +90,7 @@
                                 <tr class="text-uppercase fw-semibold">
                                     <th>Nama Generus</th>
                                     <th>Username</th>
-                                    <th>Password Baru</th>
+                                    <th>Password Baru (Default)</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -110,6 +110,12 @@
                         wire:click="closeModal">
                         <i class="ri-close-line me-1"></i>Tutup
                     </button>
+                    @if($printToken)
+                    <a href="{{ route('administrasi.akun-generus.cetak-kredensial', ['token' => $printToken]) }}"
+                        target="_blank" rel="noopener" class="btn btn-danger rounded-pill px-4">
+                        <i class="ri-file-pdf-line me-1"></i>Cetak PDF
+                    </a>
+                    @endif
                     <button type="button" class="btn btn-success rounded-pill px-4"
                         wire:click="exportCredentials" wire:loading.attr="disabled" wire:target="exportCredentials">
                         <span wire:loading.remove wire:target="exportCredentials">

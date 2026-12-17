@@ -9,6 +9,7 @@ use App\Models\Kelompok;
 use App\Services\GenerusAccountService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -27,6 +28,8 @@ class Create extends Component
     public $credentials = [];
 
     public $credentialLabel = '';
+
+    public $printToken = '';
 
     public $summary = [];
 
@@ -247,6 +250,7 @@ class Create extends Component
             $this->summary = $result;
             $this->credentials = $result['credentials'];
             $this->credentialLabel = $label.' ('.$result['created'].' akun dibuat)';
+            $this->storePrintToken();
 
             $this->emit('AkunGenerusIndex');
 
@@ -288,8 +292,42 @@ class Create extends Component
         }
     }
 
+    private function forgetPrintToken(): void
+    {
+        if ($this->printToken !== '') {
+            session()->forget('akun_generus_print.'.$this->printToken);
+        }
+
+        $this->printToken = '';
+    }
+
+    private function storePrintToken(): void
+    {
+        $this->forgetPrintToken();
+
+        $generusIds = collect($this->credentials)
+            ->pluck('ms_generus_id')
+            ->filter()
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+
+        if (empty($generusIds)) {
+            return;
+        }
+
+        $this->printToken = Str::random(40);
+
+        session()->put('akun_generus_print.'.$this->printToken, [
+            'user_id' => (int) auth()->id(),
+            'generus_ids' => $generusIds,
+        ]);
+    }
+
     private function resetResultState(): void
     {
+        $this->forgetPrintToken();
         $this->credentials = [];
         $this->credentialLabel = '';
         $this->summary = [];

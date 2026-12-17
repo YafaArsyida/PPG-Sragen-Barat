@@ -188,6 +188,12 @@
                         wire:click="closeCredentials">
                         <i class="ri-close-line me-1"></i>Tutup
                     </button>
+                    @if($printToken)
+                    <a href="{{ route('administrasi.akun-generus.cetak-kredensial', ['token' => $printToken]) }}"
+                        target="_blank" rel="noopener" class="btn btn-danger rounded-pill px-4">
+                        <i class="ri-file-pdf-line me-1"></i>Cetak PDF
+                    </a>
+                    @endif
                     <button type="button" class="btn btn-success rounded-pill px-4"
                         wire:click="exportCredentials" wire:loading.attr="disabled"
                         wire:target="exportCredentials" @if(empty($credentials)) disabled @endif>

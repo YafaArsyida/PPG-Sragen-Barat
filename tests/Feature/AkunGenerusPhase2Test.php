@@ -314,6 +314,7 @@ class AkunGenerusPhase2Test extends TestCase
 
         $this->assertCount(1, $credentials);
         $this->assertSame('GNR900200', $credentials[0]['username']);
+        $this->assertSame('123456', $credentials[0]['password']);
         $this->assertSame($generus->ms_generus_id, $credentials[0]['ms_generus_id']);
 
         $account->refresh();

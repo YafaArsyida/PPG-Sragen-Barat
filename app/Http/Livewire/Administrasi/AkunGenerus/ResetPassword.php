@@ -7,6 +7,7 @@ use App\Http\Livewire\Concerns\AuthorizesDataScope;
 use App\Models\Generus;
 use App\Services\GenerusAccountService;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -19,6 +20,8 @@ class ResetPassword extends Component
     public $resetTargetName = '';
 
     public $credentials = [];
+
+    public $printToken = '';
 
     protected $listeners = [
         'prepareResetPassword',
@@ -35,6 +38,7 @@ class ResetPassword extends Component
     {
         $this->authorizeManagement();
         $this->ensureGenerusAccessible($generusId);
+        $this->forgetPrintToken();
         $this->resetTargetId = null;
         $this->resetTargetName = '';
         $this->credentials = [];
@@ -56,9 +60,31 @@ class ResetPassword extends Component
 
     public function cancelResetPassword(): void
     {
+        $this->forgetPrintToken();
         $this->resetTargetId = null;
         $this->resetTargetName = '';
         $this->credentials = [];
+    }
+
+    private function forgetPrintToken(): void
+    {
+        if ($this->printToken !== '') {
+            session()->forget('akun_generus_print.'.$this->printToken);
+        }
+
+        $this->printToken = '';
+    }
+
+    private function storePrintToken(int $generusId): void
+    {
+        $this->forgetPrintToken();
+
+        $this->printToken = Str::random(40);
+
+        session()->put('akun_generus_print.'.$this->printToken, [
+            'user_id' => (int) auth()->id(),
+            'generus_ids' => [$generusId],
+        ]);
     }
 
     public function confirmResetPassword(): void
@@ -84,6 +110,7 @@ class ResetPassword extends Component
             }
 
             $this->credentials = [$credential];
+            $this->storePrintToken((int) $this->resetTargetId);
             $this->emit('AkunGenerusIndex');
             $this->dispatchBrowserEvent('alertify-success', [
                 'message' => 'Password akun Generus berhasil direset.',

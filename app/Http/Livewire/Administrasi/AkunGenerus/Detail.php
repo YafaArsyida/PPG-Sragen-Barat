@@ -43,6 +43,7 @@ class Detail extends Component
         $account = $generus->pengguna;
 
         $this->infoAkun = [
+            'ms_generus_id' => $generus->ms_generus_id,
             'nama_generus' => $generus->nama_generus,
             'kelompok' => optional($generus->ms_kelompok)->nama_kelompok ?? '-',
             'desa' => optional(optional($generus->ms_kelompok)->ms_desa)->nama_desa ?? '-',

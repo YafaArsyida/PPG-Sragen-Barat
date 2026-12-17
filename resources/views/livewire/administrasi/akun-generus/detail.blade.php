@@ -67,6 +67,13 @@
                         <i class="ri-close-line me-1"></i>
                         Tutup
                     </button>
+                    @if(!empty($infoAkun['ms_generus_id']))
+                    <a href="{{ route('administrasi.akun-generus.cetak-kredensial', ['generus' => $infoAkun['ms_generus_id']]) }}"
+                        target="_blank" rel="noopener" class="btn btn-danger rounded-pill px-4">
+                        <i class="ri-file-pdf-line me-1"></i>
+                        Cetak PDF
+                    </a>
+                    @endif
                 </div>
             </div>
         </div>

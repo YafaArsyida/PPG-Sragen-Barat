@@ -10,6 +10,7 @@ use App\Models\Generus;
 use App\Models\Kelompok;
 use App\Models\User;
 use App\Services\GenerusAccountService;
+use App\Services\Reports\KredensialGenerusReportService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -307,6 +308,77 @@ class AkunGenerusBulkTest extends TestCase
         $this->assertSame(2, User::whereIn('ms_generus_id', $ids)->count());
         $this->assertSame(1, User::where('ms_generus_id', $g1->ms_generus_id)->count());
         $this->assertSame(1, User::where('ms_generus_id', $g2->ms_generus_id)->count());
+    }
+
+    public function test_reset_password_menggunakan_password_default(): void
+    {
+        $desa = $this->makeDesa('Desa Reset Default');
+        $kelompok = $this->makeKelompok($desa, 'Kelompok Reset Default');
+        $generus = $this->makeGenerus($kelompok, 'Ahmad Fauzi');
+        $account = $this->makeAccount($generus, 'ahmad', 'password-lama');
+
+        $credential = $this->service()->resetPasswordForGenerus($generus->ms_generus_id);
+
+        $this->assertNotNull($credential);
+        $this->assertSame('123456', $credential['password']);
+        $this->assertSame('ahmad', $credential['username']);
+
+        $account->refresh();
+
+        $this->assertTrue(Hash::check('123456', $account->password));
+        $this->assertFalse(Hash::check('password-lama', $account->password));
+        $this->assertTrue((bool) $account->must_change_password);
+    }
+
+    public function test_laporan_kredensial_menampilkan_default_dan_menyembunyikan_password_yang_sudah_diubah(): void
+    {
+        $desa = $this->makeDesa('Desa Laporan');
+        $kelompok = $this->makeKelompok($desa, 'Kelompok Laporan');
+
+        $baru = $this->makeGenerus($kelompok, 'Ahmad Fauzi');
+        $this->service()->generateForGenerusIds([$baru->ms_generus_id]);
+
+        $diubah = $this->makeGenerus($kelompok, 'Budi Santoso');
+        $this->makeAccount($diubah, 'budi', 'PasswordBaru123', [
+            'must_change_password' => false,
+        ]);
+
+        $belum = $this->makeGenerus($kelompok, 'Citra Dewi');
+
+        $rows = app(KredensialGenerusReportService::class)->buildRows([
+            $baru->fresh(['ms_kelompok.ms_desa', 'pengguna']),
+            $diubah->fresh(['ms_kelompok.ms_desa', 'pengguna']),
+            $belum->fresh(['ms_kelompok.ms_desa', 'pengguna']),
+        ]);
+
+        $this->assertSame('123456', $rows[0]['password']);
+        $this->assertSame('Wajib ganti password', $rows[0]['keterangan']);
+        $this->assertSame('KELOMPOK LAPORAN', $rows[0]['kelompok']);
+        $this->assertSame('Desa Laporan', $rows[0]['desa']);
+
+        $this->assertSame('Sudah diganti', $rows[1]['password']);
+        $this->assertSame('Password sudah diubah', $rows[1]['keterangan']);
+        $this->assertStringNotContainsString('PasswordBaru123', json_encode($rows[1]));
+
+        $this->assertSame('-', $rows[2]['password']);
+        $this->assertSame('Belum ada akun', $rows[2]['keterangan']);
+    }
+
+    public function test_admin_dapat_mencetak_pdf_kredensial_generus(): void
+    {
+        $desa = $this->makeDesa('Desa Cetak PDF');
+        $kelompok = $this->makeKelompok($desa, 'Kelompok Cetak PDF');
+        $generus = $this->makeGenerus($kelompok, 'Ahmad Fauzi');
+        $this->service()->generateForGenerusIds([$generus->ms_generus_id]);
+
+        $admin = $this->makeAdmin('SUPERADMIN');
+
+        $response = $this->actingAs($admin)->get(route('administrasi.akun-generus.cetak-kredensial', [
+            'kelompok' => $kelompok->ms_kelompok_id,
+        ]));
+
+        $response->assertOk();
+        $this->assertStringContainsString('application/pdf', (string) $response->headers->get('content-type'));
     }
 
     public function test_generus_dapat_mengubah_username(): void

@@ -146,7 +146,7 @@ class GenerusAccountService
             }
 
             $account = $generus->pengguna;
-            $password = $this->kredensialGenerator->password();
+            $password = $this->kredensialGenerator->defaultPassword();
 
             DB::table('ms_pengguna')
                 ->where('ms_pengguna_id', $account->ms_pengguna_id)
