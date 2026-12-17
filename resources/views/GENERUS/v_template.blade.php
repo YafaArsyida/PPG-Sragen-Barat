@@ -151,6 +151,10 @@
                     class="portal-nav-link {{ request()->routeIs('generus.profil') ? 'active' : '' }}">
                     <i class="ri-user-3-line me-1"></i>Profil
                 </a>
+                <a href="{{ route('generus.pengaturan-akun') }}"
+                    class="portal-nav-link {{ request()->routeIs('generus.pengaturan-akun') ? 'active' : '' }}">
+                    <i class="ri-settings-3-line me-1"></i>Pengaturan Akun
+                </a>
             </nav>
             @endunless
         </div>
@@ -188,6 +192,11 @@
                 class="flex-fill text-center py-2 {{ request()->routeIs('generus.profil') ? 'active' : '' }}">
                 <i class="ri-user-3-line"></i>
                 Profil
+            </a>
+            <a href="{{ route('generus.pengaturan-akun') }}"
+                class="flex-fill text-center py-2 {{ request()->routeIs('generus.pengaturan-akun') ? 'active' : '' }}">
+                <i class="ri-settings-3-line"></i>
+                Akun
             </a>
         </div>
     </nav>

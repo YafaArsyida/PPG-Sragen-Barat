@@ -66,6 +66,10 @@ class LoginController extends Controller
 
             // Redirect sesuai peran
             if ($user->peran === 'GENERUS') {
+                if ((bool) $user->must_change_password) {
+                    return redirect()->route('generus.pengaturan-akun');
+                }
+
                 return redirect()->route('generus.dashboard');
             }
 

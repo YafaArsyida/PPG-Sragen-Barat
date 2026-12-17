@@ -196,7 +196,7 @@ class AkunGenerusPhase2Test extends TestCase
         );
 
         foreach ($credentials as $credential) {
-            $this->assertMatchesRegularExpression('/^GNR\d{4,}$/', $credential['username']);
+            $this->assertMatchesRegularExpression('/^generus\d*$/', $credential['username']);
 
             $account = User::where('username', $credential['username'])->firstOrFail();
             $this->assertNotSame($credential['password'], $account->password);
@@ -267,11 +267,8 @@ class AkunGenerusPhase2Test extends TestCase
         $generus1 = $this->makeGenerus($kelompok, 'Generus Service 1');
         $generus2 = $this->makeGenerus($kelompok, 'Generus Service 2');
 
-        $sequence = (int) (DB::table('ms_sequence')
-            ->where('name', UsernameGenerator::SEQUENCE_NAME)
-            ->value('value') ?? 0);
-        $usedUsername = UsernameGenerator::format($sequence + 1);
-        $expectedUsername = UsernameGenerator::format($sequence + 2);
+        $usedUsername = 'generus';
+        $expectedUsername = 'generus1';
 
         $this->makeAccount($generus1, $usedUsername);
 

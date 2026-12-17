@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 class UsernameGenerator
@@ -12,6 +13,45 @@ class UsernameGenerator
     public const SEQUENCE_NAME = 'generus_username';
 
     public const MIN_DIGITS = 4;
+
+    public const MAX_LENGTH = 50;
+
+    /**
+     * Normalisasi nama menjadi username yang aman.
+     * Contoh: "Eva Dwi Lestari" => "eva".
+     */
+    public static function normalize(?string $value): ?string
+    {
+        $value = trim((string) $value);
+
+        if ($value === '') {
+            return null;
+        }
+
+        $value = Str::lower(Str::ascii($value));
+        $parts = preg_split('/\s+/u', $value) ?: [];
+        $token = '';
+
+        foreach ($parts as $part) {
+            $part = preg_replace('/[^a-z0-9._-]/', '', $part) ?? '';
+            $part = trim($part, '.-_');
+
+            if ($part !== '') {
+                $token = $part;
+                break;
+            }
+        }
+
+        if ($token === '') {
+            return null;
+        }
+
+        $token = preg_replace('/\.{2,}/', '.', $token) ?? '';
+        $token = substr($token, 0, self::MAX_LENGTH);
+        $token = trim($token, '.-_');
+
+        return $token === '' ? null : $token;
+    }
 
     public function next(): string
     {

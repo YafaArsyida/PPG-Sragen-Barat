@@ -12,8 +12,12 @@
                             </div>
                         </div>
                         <div>
-                            <h5 class="fw-bold mb-0" id="ModalKredensialGenerusLabel">Kredensial Akun Generus</h5>
-                            <small class="text-muted">{{ $credentialLabel }}</small>
+                            <h5 class="fw-bold mb-0" id="ModalKredensialGenerusLabel">
+                                {{ $showConfirmation ? 'Konfirmasi Generate Akun Generus' : 'Kredensial Akun Generus' }}
+                            </h5>
+                            <small class="text-muted">
+                                {{ $showConfirmation ? $confirmationLabel : $credentialLabel }}
+                            </small>
                         </div>
                     </div>
                     <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal"
@@ -23,25 +27,109 @@
                 </div>
 
                 <div class="modal-body">
-                    <div wire:loading.flex wire:target="generateAllMissing,generateFiltered,generateForGenerus"
+                    <div wire:loading.flex
+                        wire:target="confirmGenerate,generateAllMissing,generateFiltered,generateForGenerus"
                         class="flex-column align-items-center justify-content-center py-5">
                         <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                        <div class="text-muted fs-13 mt-2">Menyiapkan akun dan kredensial...</div>
+                        <div class="text-muted fs-13 mt-2">
+                            {{ $showConfirmation ? 'Menyiapkan data...' : 'Memproses akun Generus...' }}
+                        </div>
                     </div>
 
-                    @if(count($credentials))
-                    <div wire:loading.remove wire:target="generateAllMissing,generateFiltered,generateForGenerus">
-                        <div class="alert alert-warning border-0 rounded-4 d-flex align-items-start mb-3">
-                            <div class="me-3 fs-3"><i class="ri-error-warning-line"></i></div>
+                    <div wire:loading.remove
+                        wire:target="confirmGenerate,generateAllMissing,generateFiltered,generateForGenerus">
+                        @if($showConfirmation)
+                        <div class="alert alert-info border-0 rounded-4 d-flex align-items-start mb-3">
+                            <div class="me-3 fs-3"><i class="ri-information-line"></i></div>
                             <div>
-                                <div class="fw-semibold mb-1">Password hanya ditampilkan sekali</div>
+                                <div class="fw-semibold mb-1">Konfirmasi Generate Massal</div>
                                 <small class="text-muted">
-                                    Salin atau unduh kredensial ini sebelum menutup jendela. Sistem tidak menyimpan
-                                    password dalam bentuk plaintext dan tidak dapat menampilkannya kembali.
+                                    Username awal diambil dari kata pertama nama Generus. Seluruh akun baru akan
+                                    menggunakan password sementara <strong>123456</strong> dan wajib
+                                    mengganti password saat login pertama. Akun yang sudah ada tidak diubah.
                                 </small>
                             </div>
                         </div>
 
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <div class="border rounded-4 p-3 text-center">
+                                    <div class="text-muted fs-12 mb-1">Total Generus Terfilter</div>
+                                    <div class="fs-4 fw-bold">{{ number_format($confirmationTotal, 0, ',', '.') }}</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border rounded-4 p-3 text-center">
+                                    <div class="text-muted fs-12 mb-1">Belum Memiliki Akun</div>
+                                    <div class="fs-4 fw-bold text-primary">{{ number_format($confirmationMissing, 0, ',', '.') }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning border-0 rounded-4 mb-0 small">
+                            <i class="ri-error-warning-line me-1"></i>
+                            Generus yang sudah memiliki akun akan dilewati tanpa mengubah username, password, atau relasinya.
+                        </div>
+                        @elseif(!empty($summary))
+                        <div class="row g-2 mb-3">
+                            <div class="col-6 col-md-3">
+                                <div class="border rounded-4 p-3 text-center h-100">
+                                    <div class="text-muted fs-12 mb-1">Diproses</div>
+                                    <div class="fs-4 fw-bold">{{ number_format($summary['processed'] ?? 0, 0, ',', '.') }}</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="border rounded-4 p-3 text-center h-100">
+                                    <div class="text-muted fs-12 mb-1">Berhasil</div>
+                                    <div class="fs-4 fw-bold text-success">{{ number_format($summary['created'] ?? 0, 0, ',', '.') }}</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="border rounded-4 p-3 text-center h-100">
+                                    <div class="text-muted fs-12 mb-1">Dilewati</div>
+                                    <div class="fs-4 fw-bold text-secondary">{{ number_format($summary['skipped'] ?? 0, 0, ',', '.') }}</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="border rounded-4 p-3 text-center h-100">
+                                    <div class="text-muted fs-12 mb-1">Gagal</div>
+                                    <div class="fs-4 fw-bold text-danger">{{ number_format($summary['failed'] ?? 0, 0, ',', '.') }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if(($summary['created'] ?? 0) > 0)
+                        <div class="alert alert-warning border-0 rounded-4 d-flex align-items-start mb-3">
+                            <div class="me-3 fs-3"><i class="ri-error-warning-line"></i></div>
+                            <div>
+                                <div class="fw-semibold mb-1">Password sementara: 123456</div>
+                                <small class="text-muted">
+                                    Seluruh akun baru menggunakan password sementara <strong>123456</strong> dan
+                                    wajib mengganti password saat login pertama. Password hanya ditampilkan sekali
+                                    dan tidak disimpan dalam bentuk plaintext.
+                                </small>
+                            </div>
+                        </div>
+                        @endif
+
+                        @if(!empty($summary['failures']))
+                        <div class="alert alert-danger border-0 rounded-4 mb-3">
+                            <div class="fw-semibold mb-2">
+                                <i class="ri-error-warning-line me-1"></i>
+                                Daftar Kegagalan ({{ count($summary['failures']) }})
+                            </div>
+                            <ul class="mb-0 ps-3 small">
+                                @foreach($summary['failures'] as $failure)
+                                <li>
+                                    {{ $failure['nama_generus'] ?: 'Generus #'.($failure['ms_generus_id'] ?? '-') }}:
+                                    {{ $failure['reason'] ?? 'Gagal diproses.' }}
+                                </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
+
+                        @if(count($credentials))
                         <div class="table-responsive border rounded-3">
                             <table class="table table-hover align-middle mb-0">
                                 <thead class="table-light">
@@ -64,17 +152,38 @@
                                 </tbody>
                             </table>
                         </div>
+                        @elseif(($summary['created'] ?? 0) === 0)
+                        <div class="text-center text-muted py-4">
+                            <i class="ri-information-line fs-2 d-block mb-2"></i>
+                            Tidak ada akun baru untuk ditampilkan.
+                        </div>
+                        @endif
+                        @else
+                        <div class="text-center text-muted py-5">
+                            <i class="ri-information-line fs-2 d-block mb-2"></i>
+                            Tidak ada kredensial baru untuk ditampilkan.
+                        </div>
+                        @endif
                     </div>
-                    @else
-                    <div wire:loading.remove wire:target="generateAllMissing,generateFiltered,generateForGenerus"
-                        class="text-center text-muted py-5">
-                        <i class="ri-information-line fs-2 d-block mb-2"></i>
-                        Tidak ada kredensial baru untuk ditampilkan.
-                    </div>
-                    @endif
                 </div>
 
                 <div class="modal-footer border-0 px-4 pb-4 pt-0">
+                    @if($showConfirmation)
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal"
+                        wire:click="cancelGenerate">
+                        <i class="ri-close-line me-1"></i>Batal
+                    </button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4"
+                        wire:click="confirmGenerate" wire:loading.attr="disabled"
+                        wire:target="confirmGenerate">
+                        <span wire:loading.remove wire:target="confirmGenerate">
+                            <i class="ri-user-add-line me-1"></i>Ya, Generate Akun
+                        </span>
+                        <span wire:loading wire:target="confirmGenerate">
+                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>Memproses...
+                        </span>
+                    </button>
+                    @else
                     <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal"
                         wire:click="closeCredentials">
                         <i class="ri-close-line me-1"></i>Tutup
@@ -89,6 +198,7 @@
                             <span class="spinner-border spinner-border-sm me-1" role="status"></span>Menyiapkan...
                         </span>
                     </button>
+                    @endif
                 </div>
             </div>
         </div>

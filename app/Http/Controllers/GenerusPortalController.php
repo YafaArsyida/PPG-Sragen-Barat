@@ -48,6 +48,11 @@ class GenerusPortalController extends Controller
         return view('GENERUS.profil.v_index');
     }
 
+    public function pengaturanAkun()
+    {
+        return view('GENERUS.pengaturan-akun.v_index');
+    }
+
     public function scan()
     {
         return view('GENERUS.scan.v_index');

@@ -91,6 +91,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/profil', [GenerusPortalController::class, 'profil'])
             ->name('profil');
 
+        Route::get('/pengaturan-akun', [GenerusPortalController::class, 'pengaturanAkun'])
+            ->name('pengaturan-akun');
+
         Route::get('/scan', [GenerusPortalController::class, 'scan'])
             ->name('scan');
 

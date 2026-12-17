@@ -6,12 +6,16 @@ use App\Models\Generus;
 
 trait AuthorizesGenerusPortal
 {
-    protected function portalGenerus(): Generus
+    protected function portalGenerus(bool $allowPasswordChange = false): Generus
     {
         $user = auth()->user();
 
         abort_unless($user && $user->isGenerus(), 403);
         abort_unless((bool) $user->is_active, 403, 'Akun Anda tidak aktif.');
+
+        if (! $allowPasswordChange && (bool) $user->must_change_password) {
+            abort(403, 'Anda wajib mengganti password terlebih dahulu.');
+        }
 
         $generus = $user->generus()
             ->with('ms_kelompok.ms_desa')

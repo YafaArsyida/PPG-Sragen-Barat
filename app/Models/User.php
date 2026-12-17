@@ -41,6 +41,7 @@ class User extends Authenticatable
         'peran',
         'ms_generus_id',
         'is_active',
+        'must_change_password',
         'current_session',
     ];
 
@@ -63,6 +64,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
         'is_active' => 'boolean',
+        'must_change_password' => 'boolean',
     ];
 
 

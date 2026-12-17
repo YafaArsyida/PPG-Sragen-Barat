@@ -160,18 +160,28 @@
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     <button type="button" class="btn btn-primary rounded-pill px-4 shadow-sm"
                         data-bs-toggle="modal" data-bs-target="#ModalKredensialGenerus"
-                        wire:click="$emit('generateAllMissing')" wire:loading.attr="disabled"
-                        wire:target="generateAllMissing">
-                        <i class="ri-user-add-line me-1"></i>
-                        Generate Semua Akun
+                        wire:click="$emit('prepareGenerateAll')" wire:loading.attr="disabled"
+                        wire:target="prepareGenerateAll">
+                        <span wire:loading.remove wire:target="prepareGenerateAll">
+                            <i class="ri-user-add-line me-1"></i>
+                            Generate Semua Akun
+                        </span>
+                        <span wire:loading wire:target="prepareGenerateAll">
+                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>Menyiapkan...
+                        </span>
                     </button>
-                    @if($selectedDesa || $selectedKelompok)
+                    @if($selectedDesa || $selectedKelompok || trim($search) !== '' || $statusAkun !== '')
                     <button type="button" class="btn btn-success rounded-pill px-4 shadow-sm"
                         data-bs-toggle="modal" data-bs-target="#ModalKredensialGenerus"
-                        wire:click="$emit('generateFiltered', {{ $selectedDesa ?: 'null' }}, {{ $selectedKelompok ?: 'null' }})"
-                        wire:loading.attr="disabled">
-                        <i class="ri-filter-3-line me-1"></i>
-                        Generate sesuai Filter
+                        wire:click='$emit("prepareGenerateFiltered", {{ $selectedDesa ?: "null" }}, {{ $selectedKelompok ?: "null" }}, @js($search), @js($statusAkun))'
+                        wire:loading.attr="disabled" wire:target="prepareGenerateFiltered">
+                        <span wire:loading.remove wire:target="prepareGenerateFiltered">
+                            <i class="ri-filter-3-line me-1"></i>
+                            Generate sesuai Filter
+                        </span>
+                        <span wire:loading wire:target="prepareGenerateFiltered">
+                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>Menyiapkan...
+                        </span>
                     </button>
                     @endif
                 </div>
