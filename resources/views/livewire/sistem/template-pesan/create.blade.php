@@ -1,6 +1,6 @@
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+<div class="card rounded-4 overflow-hidden">
     {{-- HEADER --}}
-    <div class="card-header border-0 pb-0">
+    <div class="card-header border-bottom">
         <div class="d-flex align-items-center gap-3">
             <div class="avatar-sm">
                 <div class="avatar-title bg-success-subtle text-success rounded-circle fs-20">
@@ -115,9 +115,16 @@
                 Reset
             </button> --}}
 
-            <button type="submit" class="btn btn-primary rounded-pill px-4">
-                <i class="ri-save-3-line me-1"></i>
-                {{ $isEdit ? 'Perbarui Template' : 'Simpan Template' }}
+            <button type="submit" class="btn btn-primary rounded-pill px-4" wire:loading.attr="disabled"
+                wire:target="save">
+                <span wire:loading.remove wire:target="save">
+                    <i class="ri-save-3-line me-1"></i>
+                    {{ $isEdit ? 'Perbarui Template' : 'Simpan Template' }}
+                </span>
+                <span wire:loading wire:target="save">
+                    <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                    {{ $isEdit ? 'Memperbarui...' : 'Menyimpan...' }}
+                </span>
             </button>
 
         </div>

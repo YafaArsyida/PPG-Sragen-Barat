@@ -35,7 +35,7 @@
 
             <form wire:submit.prevent="importGenerus" class="d-flex flex-column overflow-hidden">
                 {{-- BODY --}}
-                <div class="modal-body p-4">
+                <div class="modal-body">
 
                     {{-- IDENTITAS --}}
                     <div class="text-center mb-4">

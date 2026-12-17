@@ -1,30 +1,47 @@
-<div>
-    {{-- TOPBAR --}}
-    <div class="row g-3 align-items-end">
-        {{-- SEARCH --}}
-        <div class="col-xxl-8 col-lg-7">
-            <label class="form-label fw-semibold">
-                Pencarian Dapukan
-            </label>
-            <div class="position-relative">
-                <input type="text" class="form-control ps-5" wire:model.debounce.300ms="search"
-                    placeholder="Cari nama dapukan...">
-                <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ms-3 text-muted fs-18">
-                </i>
+<div class="card rounded-4 overflow-hidden" id="dapukanList">
+    {{-- HEADER --}}
+    <div class="card-header border-bottom">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            {{-- TITLE --}}
+            <div class="d-flex align-items-center gap-3">
+                <div class="avatar-sm flex-shrink-0">
+                    <div class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                        <i class="ri-community-line fs-18"></i>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-1">
+                        Data Dapukan
+                    </h5>
+                    <small class="text-muted">
+                        Kelola data dapukan pengurus.
+                    </small>
+                </div>
+            </div>
+
+            {{-- ACTION --}}
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal"
+                    data-bs-target="#DapukanCreate" wire:click="$emit('DapukanCreate')">
+                    <i class="ri-add-line me-1"></i>
+                    Tambah
+                </button>
             </div>
         </div>
-        {{-- BUTTON --}}
-        <div class="col-lg-4">
-            <button type="button" class="btn btn-primary w-100 rounded-pill" data-bs-toggle="modal"
-                data-bs-target="#DapukanCreate" wire:click="$emit('DapukanCreate')">
-                <i class="ri-add-line me-1">
-                </i>
-                Tambah
-            </button>
+    </div>
+
+    {{-- FILTER --}}
+    <div class="card-body border-bottom">
+        <div class="position-relative">
+            <input type="text" class="form-control ps-5" wire:model.debounce.300ms="search"
+                placeholder="Cari nama dapukan...">
+            <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ms-3 text-muted fs-18">
+            </i>
         </div>
     </div>
-    {{-- TABLE CARD --}}
-    <div class="row mt-3 position-relative">
+
+    {{-- DATA --}}
+    <div class="card-body position-relative">
         <div wire:loading.flex
             wire:target="search, gotoPage, nextPage, previousPage"
             class="position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center bg-white bg-opacity-75"
@@ -38,7 +55,7 @@
         </div>
         {{-- TABLE --}}
         <div class="table-responsive">
-            <table class="table align-middle mb-0">
+            <table class="table table-hover align-middle table-nowrap mb-0">
                 <thead class="table-light">
                     <tr class="text-uppercase fw-semibold">
                         <th width="60" class="text-center">No</th>
@@ -91,7 +108,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="3">
+                        <td colspan="4">
                             <div class="text-center py-5">
                                 <div class="mb-3">
                                     <i class="ri-inbox-2-line text-muted" style="font-size: 48px;">
@@ -111,7 +128,7 @@
             </table>
         </div>
         {{-- PAGINATION --}}
-        <div class="card-footer bg-white border-0">
+        <div class="mt-3">
             {{ $data->links() }}
         </div>
     </div>

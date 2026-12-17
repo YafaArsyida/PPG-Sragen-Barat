@@ -1,5 +1,5 @@
 <div wire:ignore.self class="modal fade" id="KegiatanStatus" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             {{-- HEADER --}}
             <div class="modal-header border-0 pb-0">
@@ -88,14 +88,15 @@
                 </button>
                 <button type="button"
                     class="btn {{ $status === 'aktif' ? 'btn-success' : 'btn-primary' }} rounded-pill px-4"
-                    wire:click="updateStatus">
-                    <i class="
-          {{ $status === 'aktif'
-          ? 'ri-checkbox-circle-line'
-          : 'ri-refresh-line' }}
-          me-1">
-                    </i>
-                    {{ $status === 'aktif' ? 'Ya, Selesaikan' : 'Aktifkan Kembali' }}
+                    wire:click="updateStatus" wire:loading.attr="disabled" wire:target="updateStatus">
+                    <span wire:loading.remove wire:target="updateStatus">
+                        <i class="{{ $status === 'aktif' ? 'ri-checkbox-circle-line' : 'ri-refresh-line' }} me-1"></i>
+                        {{ $status === 'aktif' ? 'Ya, Selesaikan' : 'Aktifkan Kembali' }}
+                    </span>
+                    <span wire:loading wire:target="updateStatus">
+                        <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                        Memproses...
+                    </span>
                 </button>
             </div>
         </div>

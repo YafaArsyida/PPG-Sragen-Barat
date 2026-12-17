@@ -4,7 +4,7 @@
         data-bs-keyboard="false">
         <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                <div class="modal-header border-0 pb-0">
+                <div class="modal-header border-bottom">
                     <div class="d-flex align-items-center gap-3">
                         <div class="avatar-sm flex-shrink-0">
                             <div class="avatar-title bg-warning-subtle text-warning rounded-circle">
@@ -16,13 +16,13 @@
                             <small class="text-muted">{{ $credentialLabel }}</small>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-light btn-icon rounded-circle" data-bs-dismiss="modal"
+                    <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal"
                         aria-label="Tutup" wire:click="closeCredentials">
                         <i class="ri-close-line fs-18"></i>
                     </button>
                 </div>
 
-                <div class="modal-body px-4 pb-3">
+                <div class="modal-body">
                     <div wire:loading.flex wire:target="generateAllMissing,generateFiltered,generateForGenerus"
                         class="flex-column align-items-center justify-content-center py-5">
                         <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
@@ -74,7 +74,7 @@
                     @endif
                 </div>
 
-                <div class="modal-footer border-0 px-4 pb-4">
+                <div class="modal-footer border-0 px-4 pb-4 pt-0">
                     <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal"
                         wire:click="closeCredentials">
                         <i class="ri-close-line me-1"></i>Tutup

@@ -1,6 +1,6 @@
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden" id="generusList">
+<div class="card rounded-4 overflow-hidden" id="generusList">
     {{-- HEADER --}}
-    <div class="card-header bg-white border-0 p-4">
+    <div class="card-header border-bottom">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
             {{-- TITLE --}}
             <div>
@@ -73,7 +73,7 @@
         </div>
     </div>
     {{-- FILTER --}}
-    <div class="card-body border-top bg-light-subtle">
+    <div class="card-body border-bottom">
         <div class="row g-3 align-items-end">
             {{-- SEARCH --}}
             <div class="col-xxl-4 col-lg-6">
@@ -167,7 +167,7 @@
                         <button type="button"
                             class="nav-link rounded-pill px-4 py-2 fw-medium {{ $activeTab === 'semua' ? 'active' : '' }}"
                             wire:click="setActiveTab('semua')">
-                            <i class="ri-user-3-line me-1">
+                            <i class="ri-home-line me-1">
                             </i>
                             Semua Generus
                         </button>
@@ -178,8 +178,7 @@
                         <button type="button"
                             class="nav-link rounded-pill px-4 py-2 fw-medium {{ $activeTab === 'kelompok-'.$item->ms_kelompok_id ? 'active' : '' }}"
                             wire:click="setActiveTab('kelompok-{{ $item->ms_kelompok_id }}')">
-                            <i class="ri-group-2-line me-1">
-                            </i>
+                            <i class="ri-home-line me-1"></i>
                             {{ $item->nama_kelompok }}
                         </button>
                     </li>

@@ -1,4 +1,23 @@
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+<div class="card rounded-4 overflow-hidden position-relative">
+    {{-- HEADER --}}
+    <div class="card-header border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <div class="avatar-sm flex-shrink-0">
+                <div class="avatar-title bg-success-subtle text-success rounded-circle">
+                    <i class="ri-whatsapp-line fs-18"></i>
+                </div>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-1">
+                    Preview Template Pesan
+                </h5>
+                <small class="text-muted">
+                    Contoh tampilan pesan WhatsApp untuk kegiatan Generus.
+                </small>
+            </div>
+        </div>
+    </div>
+
     <div wire:loading.flex
         class="position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center bg-white bg-opacity-75"
         style="z-index: 5;">

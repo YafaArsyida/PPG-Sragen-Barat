@@ -2,7 +2,6 @@
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-
             {{-- HEADER --}}
             <div class="modal-header border-bottom">
                 <div class="d-flex align-items-center gap-3">
@@ -28,7 +27,7 @@
             </div>
 
             {{-- BODY --}}
-            <div class="modal-body p-4">
+            <div class="modal-body">
 
                 {{-- LOADING --}}
                 <div wire:loading.flex wire:target="GenerusDetail"

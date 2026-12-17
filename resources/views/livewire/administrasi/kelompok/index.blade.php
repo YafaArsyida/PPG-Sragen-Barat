@@ -1,6 +1,6 @@
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden" id="produkList">
+<div class="card rounded-4 overflow-hidden" id="produkList">
     {{-- HEADER --}}
-    <div class="card-header bg-white border-0 p-4">
+    <div class="card-header border-bottom">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
             {{-- TITLE --}}
             <div>
@@ -39,7 +39,7 @@
         </div>
     </div>
     {{-- FILTER --}}
-    <div class="card-body border-top border-bottom bg-light-subtle">
+    <div class="card-body border-bottom">
         <div class="row g-3 align-items-end">
             {{-- SEARCH --}}
             <div class="col-xxl-10 col-lg-10">

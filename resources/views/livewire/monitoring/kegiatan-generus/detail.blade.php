@@ -5,11 +5,11 @@
     aria-labelledby="ModalDetailKegiatanGenerusLabel"
     aria-hidden="true">
 
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
 
             {{-- HEADER --}}
-            <div class="modal-header border-0 p-4 pb-0">
+            <div class="modal-header border-bottom">
 
                 <div class="d-flex align-items-center gap-3">
 
@@ -32,7 +32,7 @@
                 </div>
 
                 <button type="button"
-                    class="btn btn-light btn-icon rounded-circle"
+                    class="btn btn-light btn-icon rounded-circle ms-auto"
                     data-bs-dismiss="modal">
                     <i class="ri-close-line fs-18"></i>
                 </button>
@@ -40,7 +40,7 @@
             </div>
 
             {{-- BODY --}}
-            <div class="modal-body p-4">
+            <div class="modal-body">
 
                 @if($generus)
                     {{-- INFO GENERUS --}}

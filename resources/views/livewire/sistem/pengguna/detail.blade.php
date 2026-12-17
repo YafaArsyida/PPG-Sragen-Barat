@@ -1,10 +1,10 @@
 <div>
     <div wire:ignore.self class="modal fade" id="ModalDetailPengguna" tabindex="-1"
         aria-labelledby="ModalDetailPenggunaLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 {{-- HEADER --}}
-                <div class="modal-header border-0 pb-0 p-4">
+                <div class="modal-header border-bottom">
                     <div class="d-flex align-items-center gap-3">
                         <div class="avatar-sm">
                             <div class="avatar-title bg-primary-subtle text-primary rounded-circle fs-20">
@@ -16,18 +16,18 @@
                             <h5 class="fw-bold mb-1">
                                 Detail Pengguna
                             </h5>
-                            <small>
+                            <small class="text-muted">
                                 Informasi lengkap petugas administrasi & hak akses sistem
                             </small>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-light btn-icon rounded-circle" data-bs-dismiss="modal">
+                    <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal">
                         <i class="ri-close-line fs-18">
                         </i>
                     </button>
                 </div>
                 {{-- BODY --}}
-                <div class="modal-body bg-light-subtle">
+                <div class="modal-body">
                     <div class="row g-4">
                         {{-- ========================= --}} {{-- LEFT SIDEBAR --}} {{-- =========================
                         --}}
@@ -209,7 +209,7 @@
                     </div>
                 </div>
                 {{-- FOOTER --}}
-                <div class="modal-footer bg-white border-top">
+                <div class="modal-footer border-0 px-4 pb-4 pt-0">
                     <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">
                         <i class="ri-close-line me-1">
                         </i>

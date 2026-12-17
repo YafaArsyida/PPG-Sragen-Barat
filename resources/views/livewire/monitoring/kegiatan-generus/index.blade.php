@@ -1,9 +1,9 @@
  <div class="row g-3 mt-2">
     {{-- RANKING --}}
     <div class="col-12 col-xl-12">
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card rounded-4 overflow-hidden">
             {{-- HEADER --}}
-            <div class="card-header bg-white border-0 py-4">
+            <div class="card-header border-bottom">
 
                 {{-- HEADER --}}
                 <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">

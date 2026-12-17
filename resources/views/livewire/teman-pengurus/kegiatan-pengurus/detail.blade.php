@@ -1,9 +1,9 @@
 <div wire:ignore.self class="modal fade" id="KegiatanDetail" tabindex="-1"
     aria-labelledby="KegiatanDetailLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             {{-- HEADER --}}
-            <div class="modal-header border-0 pb-0 p-4">
+            <div class="modal-header border-bottom">
                 <div class="d-flex align-items-center gap-3">
                     <div class="avatar-sm">
                         <div class="avatar-title bg-primary-subtle text-primary rounded-circle fs-20">
@@ -15,18 +15,18 @@
                         <h5 class="fw-semibold mb-0" id="KegiatanDetailLabel">
                             Detail Kegiatan Pengurus
                         </h5>
-                        <small>
+                        <small class="text-muted">
                             Informasi lengkap kegiatan, lokasi, dan akses presensi peserta.
                         </small>
                     </div>
                 </div>
-                <button type="button" class="btn btn-light btn-icon rounded-circle shadow-none" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal">
                     <i class="ri-close-line fs-18">
                     </i>
                 </button>
             </div>
             @if($kegiatan) {{-- BODY --}}
-            <div class="modal-body p-4">
+            <div class="modal-body">
                 {{-- HERO --}}
                 <div class="border rounded-4 p-4 bg-light-subtle mb-4">
                     <div class="d-flex flex-column flex-lg-row justify-content-between gap-4">

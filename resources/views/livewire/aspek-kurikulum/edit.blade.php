@@ -1,9 +1,9 @@
 <div wire:ignore.self class="modal fade" id="AspekEdit" tabindex="-1" aria-labelledby="AspekEditLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-md modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             {{-- HEADER --}}
-            <div class="modal-header border-0 pb-0 p-4">
+            <div class="modal-header border-bottom">
                 <div class="d-flex align-items-center gap-3">
                     <div class="avatar-sm">
                         <div class="avatar-title bg-primary-subtle text-primary rounded-circle fs-20">
@@ -20,14 +20,14 @@
                         </small>
                     </div>
                 </div>
-                <button type="button" class="btn btn-light btn-icon rounded-circle" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal">
                     <i class="ri-close-line fs-18">
                     </i>
                 </button>
             </div>
             {{-- FORM --}}
-            <form wire:submit.prevent="update">
-                <div class="modal-body p-4">
+            <form wire:submit.prevent="update" class="d-flex flex-column overflow-hidden">
+                <div class="modal-body">
                     {{-- KETERANGAN --}}
                     <div class="alert alert-light border mb-4">
                         <div class="d-flex align-items-start gap-3">
@@ -127,10 +127,16 @@
                         </i>
                         Tutup
                     </button>
-                    <button type="submit" class="btn btn-primary rounded-pill px-4 text-white">
-                        <i class="ri-save-3-line me-1">
-                        </i>
-                        Simpan Perubahan
+                    <button type="submit" class="btn btn-primary rounded-pill px-4" wire:loading.attr="disabled"
+                        wire:target="update">
+                        <span wire:loading.remove wire:target="update">
+                            <i class="ri-save-3-line me-1"></i>
+                            Simpan Perubahan
+                        </span>
+                        <span wire:loading wire:target="update">
+                            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                            Memperbarui...
+                        </span>
                     </button>
                 </div>
             </form>

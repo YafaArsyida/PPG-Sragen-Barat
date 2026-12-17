@@ -1,8 +1,8 @@
 <div class="modal fade" id="ModalInfaq" tabindex="-1" aria-hidden="true" wire:ignore.self>
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             {{-- HEADER --}}
-            <div class="modal-header border-0 pb-0 p-4">
+            <div class="modal-header border-bottom">
                 <div class="d-flex align-items-center gap-3">
                     <div class="avatar-sm">
                         <div class="avatar-title bg-primary-subtle text-primary rounded-circle fs-20">
@@ -14,11 +14,11 @@
                         <small class="text-muted">Tambahkan nominal infaq kegiatan</small>
                     </div>
                 </div>
-                <button type="button" class="btn btn-light btn-icon rounded-circle" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal">
                     <i class="ri-close-line fs-18"></i>
                 </button>
             </div>
-            <div class="modal-body p-4">
+            <div class="modal-body">
                 {{-- RIWAYAT INFAQ --}}
                 <div class="card border-0 bg-light-subtle rounded-4 mb-4">
                     <div class="card-body">

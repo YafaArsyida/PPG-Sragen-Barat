@@ -1,9 +1,9 @@
 <div>
     <div wire:ignore.self class="modal fade" id="ModalInfoAkunGenerus" tabindex="-1"
         aria-labelledby="ModalInfoAkunGenerusLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-md">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                <div class="modal-header border-0 pb-0">
+                <div class="modal-header border-bottom">
                     <div class="d-flex align-items-center gap-3">
                         <div class="avatar-sm flex-shrink-0">
                             <div class="avatar-title bg-info-subtle text-info rounded-circle">
@@ -20,7 +20,7 @@
                         <i class="ri-close-line fs-18"></i>
                     </button>
                 </div>
-                <div class="modal-body px-4 pb-4">
+                <div class="modal-body">
                     <dl class="row mb-0 gy-3">
                         <dt class="col-sm-4 text-muted fw-medium">Nama Generus</dt>
                         <dd class="col-sm-8 fw-semibold mb-0">{{ $infoAkun['nama_generus'] ?? '-' }}</dd>
@@ -61,6 +61,12 @@
                             </small>
                         </div>
                     </div>
+                </div>
+                <div class="modal-footer border-0 px-4 pb-4 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">
+                        <i class="ri-close-line me-1"></i>
+                        Tutup
+                    </button>
                 </div>
             </div>
         </div>

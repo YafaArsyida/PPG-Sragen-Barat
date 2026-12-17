@@ -1,9 +1,9 @@
 <div wire:ignore.self class="modal fade" id="ModalAddPengguna" tabindex="-1"
     aria-labelledby="ModalAddPenggunaLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             {{-- HEADER --}}
-            <div class="modal-header border-0 pb-0 p-4">
+            <div class="modal-header border-bottom">
                 <div class="d-flex align-items-center gap-3">
                     <div class="avatar-sm">
                         <div class="avatar-title bg-success-subtle text-success rounded-circle fs-20">
@@ -15,19 +15,19 @@
                         <h5 class="fw-bold mb-1">
                             Tambah Data Petugas
                         </h5>
-                        <small>
+                        <small class="text-muted">
                             Tambahkan akun petugas administrasi dan atur hak akses sistem
                         </small>
                     </div>
                 </div>
-                <button type="button" class="btn btn-light btn-icon rounded-circle" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal">
                     <i class="ri-close-line fs-18">
                     </i>
                 </button>
             </div>
             {{-- FORM --}}
-            <form wire:submit.prevent="save">
-                <div class="modal-body p-4">
+            <form wire:submit.prevent="save" class="d-flex flex-column overflow-hidden">
+                <div class="modal-body">
                     <div class="row g-4">
                         {{-- ================= LEFT SIDE ================= --}}
                         <div class="col-xl-4">
@@ -294,16 +294,22 @@
                     </div>
                 </div>
                 {{-- FOOTER --}}
-                <div class="modal-footer border-0 bg-white px-4 py-3">
+                <div class="modal-footer border-0 px-4 pb-4 pt-0">
                     <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">
                         <i class="ri-close-line me-1">
                         </i>
                         Tutup
                     </button>
-                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
-                        <i class="ri-save-3-line me-1">
-                        </i>
-                        Simpan Pengguna
+                    <button type="submit" class="btn btn-primary rounded-pill px-4" wire:loading.attr="disabled"
+                        wire:target="save">
+                        <span wire:loading.remove wire:target="save">
+                            <i class="ri-save-3-line me-1"></i>
+                            Simpan Pengguna
+                        </span>
+                        <span wire:loading wire:target="save">
+                            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                            Menyimpan...
+                        </span>
                     </button>
                 </div>
             </form>

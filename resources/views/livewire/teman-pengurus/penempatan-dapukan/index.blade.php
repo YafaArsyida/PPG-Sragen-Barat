@@ -1,8 +1,8 @@
 <div wire:ignore.self class="modal fade" id="PenempatanDapukan" tabindex="-1" aria-labelledby="PenempatanDapukanLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             {{-- HEADER --}}
-            <div class="modal-header align-items-center border-0 pb-0 p-4">
+            <div class="modal-header border-bottom">
                 <div class="d-flex align-items-center gap-3">
                     <div class="avatar-sm">
                         <div class="avatar-title bg-primary-subtle text-primary rounded-circle fs-20">
@@ -14,18 +14,18 @@
                         <h5 class="fw-bold mb-1" id="PenempatanDapukanLabel">
                             Penempatan Dapukan
                         </h5>
-                        <small>
+                        <small class="text-muted">
                             Atur penempatan jabatan pengurus
                         </small>
                     </div>
                 </div>
-                <button type="button" class="btn btn-light btn-icon rounded-circle" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal">
                     <i class="ri-close-line fs-18">
                     </i>
                 </button>
             </div>
-            <form wire:submit.prevent="save">
-                <div class="modal-body p-4">
+            <form wire:submit.prevent="save" class="d-flex flex-column overflow-hidden">
+                <div class="modal-body">
                     {{-- PENGURUS --}}
                     <div class="card border-0 bg-light-subtle rounded-4 mb-4">
                         <div class="card-body">

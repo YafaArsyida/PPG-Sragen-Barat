@@ -1,6 +1,6 @@
 <div wire:ignore.self class="modal fade" id="DeleteAspek" tabindex="-1" aria-labelledby="DeleteAspekLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             {{-- CLOSE BUTTON --}}
             <div class="modal-header border-0 pb-0">
@@ -63,10 +63,16 @@
                     </i>
                     Batal
                 </button>
-                <button type="button" class="btn btn-danger rounded-pill px-4" wire:click="delete">
-                    <i class="ri-delete-bin-6-line me-1">
-                    </i>
-                    Ya, Hapus
+                <button type="button" class="btn btn-danger rounded-pill px-4" wire:click="delete"
+                    wire:loading.attr="disabled" wire:target="delete">
+                    <span wire:loading.remove wire:target="delete">
+                        <i class="ri-delete-bin-6-line me-1"></i>
+                        Ya, Hapus
+                    </span>
+                    <span wire:loading wire:target="delete">
+                        <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                        Menghapus...
+                    </span>
                 </button>
             </div>
         </div>

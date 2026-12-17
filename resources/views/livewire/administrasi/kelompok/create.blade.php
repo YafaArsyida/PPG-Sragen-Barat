@@ -28,7 +28,7 @@
 
             <form wire:submit.prevent="save" class="d-flex flex-column overflow-hidden">
                 {{-- BODY --}}
-                <div class="modal-body p-4">
+                <div class="modal-body">
 
                     {{-- INFORMASI UTAMA --}}
                     <div class="border rounded-4 p-3 mb-3">

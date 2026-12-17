@@ -11,9 +11,9 @@
     </div>
     @forelse($this->data as $item)
     <div class="col-12">
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card rounded-4 overflow-hidden">
             {{-- HEADER --}}
-            <div class="card-header bg-white border-0 py-3 px-4">
+            <div class="card-header border-bottom">
                 <div class="d-flex justify-content-between align-items-center">
                     {{-- LEFT --}}
                     <div class="d-flex align-items-center gap-3">
@@ -76,7 +76,7 @@
     @empty
     {{-- EMPTY STATE --}}
     <div class="col-12">
-        <div class="card border-0 shadow-sm rounded-4">
+        <div class="card rounded-4">
             <div class="card-body py-5 text-center">
                 {{-- ICON --}}
                 <div class="avatar-lg mx-auto mb-4">

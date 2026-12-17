@@ -1,10 +1,10 @@
 <div>
     <div wire:ignore.self class="modal fade" id="ModalEditPengguna" tabindex="-1"
         aria-labelledby="ModalEditPenggunaLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg overflow-hidden rounded-4">
                 {{-- HEADER --}}
-                <div class="modal-header border-0 pb-0 p-4">
+                <div class="modal-header border-bottom">
                     <div class="d-flex align-items-center gap-3">
                         <div class="avatar-sm">
                             <div class="avatar-title bg-primary-subtle text-primary rounded-circle fs-20">
@@ -16,19 +16,19 @@
                             <h5 class="fw-bold mb-1">
                                 Edit Pengguna
                             </h5>
-                            <small>
+                            <small class="text-muted">
                                 Perbarui informasi pengguna, role, dan hak akses sistem
                             </small>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-light btn-icon rounded-circle" data-bs-dismiss="modal">
+                    <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal">
                         <i class="ri-close-line fs-18">
                         </i>
                     </button>
                 </div>
                 {{-- FORM --}}
-                <form wire:submit.prevent="updatePengguna">
-                    <div class="modal-body bg-light-subtle">
+                <form wire:submit.prevent="updatePengguna" class="d-flex flex-column overflow-hidden">
+                    <div class="modal-body">
                         <div class="row g-4">
                             {{-- ===================================== --}} {{-- LEFT SIDE --}} {{--
                             ===================================== --}}
@@ -329,16 +329,22 @@
                         </div>
                     </div>
                     {{-- FOOTER --}}
-                    <div class="modal-footer bg-white border-top px-4 py-3">
+                    <div class="modal-footer border-0 px-4 pb-4 pt-0">
                         <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">
                             <i class="ri-close-line me-1">
                             </i>
                             Tutup
                         </button>
-                        <button type="submit" class="btn btn-primary rounded-pill px-4 text-white">
-                            <i class="ri-save-3-line me-1">
-                            </i>
-                            Simpan Perubahan
+                        <button type="submit" class="btn btn-primary rounded-pill px-4" wire:loading.attr="disabled"
+                            wire:target="updatePengguna">
+                            <span wire:loading.remove wire:target="updatePengguna">
+                                <i class="ri-save-3-line me-1"></i>
+                                Simpan Perubahan
+                            </span>
+                            <span wire:loading wire:target="updatePengguna">
+                                <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                                Memperbarui...
+                            </span>
                         </button>
                     </div>
                 </form>

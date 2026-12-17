@@ -5,7 +5,7 @@
         <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 @if(empty($credentials))
-                <div class="modal-header border-0 pb-0">
+                <div class="modal-header border-bottom">
                     <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto"
                         data-bs-dismiss="modal" aria-label="Tutup" wire:click="cancelResetPassword">
                         <i class="ri-close-line fs-18"></i>
@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 @else
-                <div class="modal-header border-0 pb-0">
+                <div class="modal-header border-bottom">
                     <div class="d-flex align-items-center gap-3">
                         <div class="avatar-sm flex-shrink-0">
                             <div class="avatar-title bg-warning-subtle text-warning rounded-circle">
@@ -76,7 +76,7 @@
                         <i class="ri-close-line fs-18"></i>
                     </button>
                 </div>
-                <div class="modal-body px-4 pb-3">
+                <div class="modal-body">
                     <div class="alert alert-warning border-0 rounded-4 d-flex align-items-start mb-3">
                         <div class="me-3 fs-3"><i class="ri-error-warning-line"></i></div>
                         <div>
@@ -105,7 +105,7 @@
                         </table>
                     </div>
                 </div>
-                <div class="modal-footer border-0 px-4 pb-4">
+                <div class="modal-footer border-0 px-4 pb-4 pt-0">
                     <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal"
                         wire:click="closeModal">
                         <i class="ri-close-line me-1"></i>Tutup

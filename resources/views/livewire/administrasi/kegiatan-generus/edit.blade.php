@@ -33,7 +33,7 @@
             <form wire:submit.prevent="update" class="d-flex flex-column overflow-hidden">
 
                 {{-- BODY --}}
-                <div class="modal-body p-4">
+                <div class="modal-body">
 
                     <div class="d-flex justify-content-end mb-3">
                         <small class="text-muted">
@@ -463,13 +463,13 @@
                 </div>
 
                 {{-- FOOTER --}}
-                <div class="modal-footer border-top px-4 py-3">
+                <div class="modal-footer border-0 px-4 pb-4 pt-0">
 
                     <button type="button"
                         class="btn btn-light rounded-pill px-4"
                         data-bs-dismiss="modal">
                         <i class="ri-close-line me-1"></i>
-                        Batal
+                        Tutup
                     </button>
 
                     <button type="submit"

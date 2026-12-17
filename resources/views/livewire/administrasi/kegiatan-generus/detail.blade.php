@@ -2,7 +2,7 @@
 <div wire:ignore.self class="modal fade" id="ModalDetailKegiatan" tabindex="-1"
     aria-labelledby="ModalDetailKegiatanLabel" aria-hidden="true">
 
-    <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
 
             {{-- HEADER --}}
@@ -53,7 +53,7 @@
                 </div>
             </div>
             @if ($kegiatan)
-                <div class="modal-body p-4">
+                <div class="modal-body">
 
                     {{-- IDENTITAS KEGIATAN --}}
                     <div class="text-center py-3 mb-3">

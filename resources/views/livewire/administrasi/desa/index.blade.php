@@ -1,26 +1,42 @@
-<div class="card shadow-sm rounded-4 overflow-hidden" id="desaList">
-    {{-- PARAMETER & FILTER --}}
-    <div class="card-body border-bottom bg-light-subtle">
-        <div class="row g-3 align-items-end">
-            {{-- SEARCH --}}
-            <div class="col-xxl-8 col-lg-8">
-                <div class="position-relative">
-                    <input type="text" class="form-control ps-5" wire:model.debounce.300ms="search"
-                        placeholder="Cari nama desa atau masjid...">
-                    <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ms-3 text-muted fs-18">
-                    </i>
+<div class="card rounded-4 overflow-hidden" id="desaList">
+    {{-- HEADER --}}
+    <div class="card-header border-bottom">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            {{-- TITLE --}}
+            <div class="d-flex align-items-center gap-3">
+                <div class="avatar-sm flex-shrink-0">
+                    <div class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                        <i class="ri-community-line fs-18"></i>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-1">
+                        Data Desa
+                    </h5>
+                    <small class="text-muted">
+                        Kelola data desa dan masjid binaan.
+                    </small>
                 </div>
             </div>
+
             {{-- ACTION --}}
-            <div class="col-xxl-4 col-lg-4">
-                <div class="d-flex justify-content-lg-end gap-2 flex-wrap">
-                    <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal"
-                        data-bs-target="#ModalDesaCreate" wire:click="$emit('DesaCreate')">
-                        <i class="ri-add-line me-1"></i>
-                        Tambah Desa
-                    </button>
-                </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal"
+                    data-bs-target="#ModalDesaCreate" wire:click="$emit('DesaCreate')">
+                    <i class="ri-add-line me-1"></i>
+                    Tambah Desa
+                </button>
             </div>
+        </div>
+    </div>
+
+    {{-- PARAMETER & FILTER --}}
+    <div class="card-body border-bottom">
+        <div class="position-relative">
+            <input type="text" class="form-control ps-5" wire:model.debounce.300ms="search"
+                placeholder="Cari nama desa atau masjid...">
+            <i class="ri-search-line position-absolute top-50 start-0 translate-middle-y ms-3 text-muted fs-18">
+            </i>
         </div>
     </div>
 

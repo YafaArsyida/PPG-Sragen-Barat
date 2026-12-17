@@ -1,7 +1,7 @@
 <div>
     <div wire:ignore.self class="modal fade zoomIn" id="ModalKonfirmasiReset" tabindex="-1"
         aria-labelledby="ModalKonfirmasiResetLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 {{-- CLOSE --}}
                 <div class="modal-header border-0 pb-0">
@@ -60,10 +60,16 @@
                             Batal
                         </button>
                         {{-- RESET --}}
-                        <button type="button" class="btn btn-danger rounded-pill px-4" wire:click="resetPass">
-                            <i class="ri-refresh-line me-1">
-                            </i>
-                            Ya, Reset Password
+                        <button type="button" class="btn btn-danger rounded-pill px-4" wire:click="resetPass"
+                            wire:loading.attr="disabled" wire:target="resetPass">
+                            <span wire:loading.remove wire:target="resetPass">
+                                <i class="ri-refresh-line me-1"></i>
+                                Ya, Reset Password
+                            </span>
+                            <span wire:loading wire:target="resetPass">
+                                <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                                Memproses...
+                            </span>
                         </button>
                     </div>
                 </div>

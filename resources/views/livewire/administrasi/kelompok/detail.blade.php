@@ -28,7 +28,7 @@
             </div>
 
             {{-- BODY --}}
-            <div class="modal-body p-4">
+            <div class="modal-body">
 
                 {{-- LOADING --}}
                 <div wire:loading.flex wire:target="KelompokDetail"

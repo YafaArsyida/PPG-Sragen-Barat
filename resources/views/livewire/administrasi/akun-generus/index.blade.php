@@ -1,69 +1,147 @@
 <div>
     <div class="row g-3 mb-3">
+
+        {{-- TOTAL GENERUS --}}
         <div class="col-xl-3 col-md-6">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <div class="avatar-sm flex-shrink-0">
-                        <div class="avatar-title bg-primary-subtle text-primary rounded-circle">
-                            <i class="ri-team-line fs-18"></i>
+            <div class="card border rounded-4 mb-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-md flex-shrink-0">
+                                <div class="avatar-title bg-light text-primary rounded-circle fs-4">
+                                    <i class="ri-team-line"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small mb-1">
+                                    TOTAL GENERUS
+                                </div>
+                                <div class="fs-5 fw-semibold text-dark">
+                                    Seluruh Generus
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <div class="text-muted fs-13">Total Generus</div>
-                        <h4 class="fw-bold mb-0">{{ number_format($statistik['total'], 0, ',', '.') }}</h4>
+
+                        <div class="text-end">
+                            <div class="fs-3 fw-bold text-dark">
+                                {{ number_format($statistik['total'], 0, ',', '.') }}
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
+
+        {{-- SUDAH PUNYA AKUN --}}
         <div class="col-xl-3 col-md-6">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <div class="avatar-sm flex-shrink-0">
-                        <div class="avatar-title bg-success-subtle text-success rounded-circle">
-                            <i class="ri-user-follow-line fs-18"></i>
+            <div class="card border rounded-4 mb-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-md flex-shrink-0">
+                                <div class="avatar-title bg-light text-success rounded-circle fs-4">
+                                    <i class="ri-user-follow-line"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small mb-1">
+                                    AKUN AKTIF
+                                </div>
+                                <div class="fs-5 fw-semibold text-dark">
+                                    Sudah Punya Akun
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <div class="text-muted fs-13">Sudah Punya Akun</div>
-                        <h4 class="fw-bold mb-0">{{ number_format($statistik['sudah'], 0, ',', '.') }}</h4>
+
+                        <div class="text-end">
+                            <div class="fs-3 fw-bold text-dark">
+                                {{ number_format($statistik['sudah'], 0, ',', '.') }}
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
+
+        {{-- BELUM PUNYA AKUN --}}
         <div class="col-xl-3 col-md-6">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <div class="avatar-sm flex-shrink-0">
-                        <div class="avatar-title bg-warning-subtle text-warning rounded-circle">
-                            <i class="ri-user-add-line fs-18"></i>
+            <div class="card border rounded-4 mb-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-md flex-shrink-0">
+                                <div class="avatar-title bg-light text-warning rounded-circle fs-4">
+                                    <i class="ri-user-add-line"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small mb-1">
+                                    BELUM MEMILIKI AKUN
+                                </div>
+                                <div class="fs-5 fw-semibold text-dark">
+                                    Belum Punya Akun
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <div class="text-muted fs-13">Belum Punya Akun</div>
-                        <h4 class="fw-bold mb-0">{{ number_format($statistik['belum'], 0, ',', '.') }}</h4>
+
+                        <div class="text-end">
+                            <div class="fs-3 fw-bold text-dark">
+                                {{ number_format($statistik['belum'], 0, ',', '.') }}
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
+
+        {{-- AKUN NONAKTIF --}}
         <div class="col-xl-3 col-md-6">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <div class="avatar-sm flex-shrink-0">
-                        <div class="avatar-title bg-danger-subtle text-danger rounded-circle">
-                            <i class="ri-user-unfollow-line fs-18"></i>
+            <div class="card border rounded-4 mb-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-md flex-shrink-0">
+                                <div class="avatar-title bg-light text-danger rounded-circle fs-4">
+                                    <i class="ri-user-unfollow-line"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small mb-1">
+                                    AKUN NONAKTIF
+                                </div>
+                                <div class="fs-5 fw-semibold text-dark">
+                                    Akun Nonaktif
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <div class="text-muted fs-13">Akun Nonaktif</div>
-                        <h4 class="fw-bold mb-0">{{ number_format($statistik['nonaktif'], 0, ',', '.') }}</h4>
+
+                        <div class="text-end">
+                            <div class="fs-3 fw-bold text-dark">
+                                {{ number_format($statistik['nonaktif'], 0, ',', '.') }}
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
+
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-        <div class="card-header bg-white border-0 p-4">
+
+    <div class="card rounded-4 overflow-hidden">
+        <div class="card-header border-bottom">
             <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
                 <div class="d-flex align-items-center gap-3">
                     <div class="avatar-sm flex-shrink-0">
@@ -100,7 +178,7 @@
             </div>
         </div>
 
-        <div class="card-body border-top bg-light-subtle">
+        <div class="card-body border-bottom">
             <div class="row g-3 align-items-end">
                 <div class="col-xxl-5 col-lg-6">
                     <label class="form-label fw-semibold">Cari Nama Generus</label>

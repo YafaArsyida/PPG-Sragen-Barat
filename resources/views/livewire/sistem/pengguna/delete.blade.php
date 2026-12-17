@@ -1,10 +1,12 @@
 <div wire:ignore.self class="modal fade zoomIn" id="ModalDeletePengguna" tabindex="-1"
     aria-labelledby="deletePenggunaLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             {{-- HEADER --}}
             <div class="modal-header border-0 pb-0">
-                <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="btn btn-light btn-icon rounded-circle ms-auto" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i class="ri-close-line fs-18"></i>
                 </button>
             </div>
             {{-- BODY --}}
@@ -55,11 +57,17 @@
                         Batal
                     </button>
                     {{-- DELETE --}}
-                    <button type="button" class="btn btn-danger rounded-pill px-4 shadow-sm"
-                        wire:click="ConfirmDeletePengguna">
-                        <i class="ri-delete-bin-6-line me-1">
-                        </i>
-                        Ya, Hapus Pengguna
+                    <button type="button" class="btn btn-danger rounded-pill px-4"
+                        wire:click="ConfirmDeletePengguna" wire:loading.attr="disabled"
+                        wire:target="ConfirmDeletePengguna">
+                        <span wire:loading.remove wire:target="ConfirmDeletePengguna">
+                            <i class="ri-delete-bin-6-line me-1"></i>
+                            Ya, Hapus Pengguna
+                        </span>
+                        <span wire:loading wire:target="ConfirmDeletePengguna">
+                            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                            Menghapus...
+                        </span>
                     </button>
                 </div>
             </div>
