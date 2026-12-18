@@ -32,6 +32,11 @@ class ResetPassword extends Component
         // Buat password default baru
         $defaultPassword = '123456'; // Anda bisa menyesuaikan default ini
         $user->password = Hash::make($defaultPassword);
+
+        if ($user->isGenerus()) {
+            $user->must_change_password = true;
+        }
+
         $user->save();
 
         // Emit event untuk notifikasi di index

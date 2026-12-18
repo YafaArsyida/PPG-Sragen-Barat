@@ -17,6 +17,7 @@ class Edit extends Component
 
     public $ms_kelompok_id;
     public $nama_generus;
+    public $nomor_kartu;
     public $nomor_telepon;
     public $tempat_lahir;
     public $tanggal_lahir;
@@ -73,6 +74,7 @@ class Edit extends Component
         // Isi form
         $this->ms_kelompok_id = $data->ms_kelompok_id;
         $this->nama_generus   = $data->nama_generus;
+        $this->nomor_kartu    = $data->nomor_kartu;
         $this->nomor_telepon   = $data->nomor_telepon;
         $this->tempat_lahir   = $data->tempat_lahir;
         $this->tanggal_lahir  = $data->tanggal_lahir;
@@ -92,17 +94,42 @@ class Edit extends Component
         ]);
     }
 
-    protected $rules = [
-        'ms_kelompok_id' => 'required|exists:ms_kelompok,ms_kelompok_id',
-        'nama_generus'   => 'required|string|min:3|max:150',
-        'nomor_telepon'   => 'nullable|string|max:20',
-        'tempat_lahir'   => 'nullable|string|max:100',
-        'tanggal_lahir'  => 'nullable|date',
-        'jenis_kelamin'  => 'required|in:laki-laki,perempuan',
-        'status_generus'  => 'required',
-        'alamat'         => 'nullable|string|max:255',
-        'deskripsi'      => 'nullable|string|max:500',
-    ];
+    protected function rules()
+    {
+        return [
+            'ms_kelompok_id' => 'required|exists:ms_kelompok,ms_kelompok_id',
+            'nama_generus'   => 'required|string|min:3|max:150',
+            'nomor_kartu'    => [
+                'nullable',
+                'string',
+                'max:50',
+                function ($attribute, $value, $fail) {
+                    $nomorKartu = $this->cleanNomorKartu($value);
+
+                    if ($nomorKartu === null) {
+                        return;
+                    }
+
+                    $query = Generus::query()->where('nomor_kartu', $nomorKartu);
+
+                    if ($this->generusId) {
+                        $query->where('ms_generus_id', '!=', $this->generusId);
+                    }
+
+                    if ($query->exists()) {
+                        $fail('Nomor kartu sudah digunakan.');
+                    }
+                },
+            ],
+            'nomor_telepon'   => 'nullable|string|max:20',
+            'tempat_lahir'   => 'nullable|string|max:100',
+            'tanggal_lahir'  => 'nullable|date',
+            'jenis_kelamin'  => 'required|in:laki-laki,perempuan',
+            'status_generus'  => 'required',
+            'alamat'         => 'nullable|string|max:255',
+            'deskripsi'      => 'nullable|string|max:500',
+        ];
+    }
 
     protected $messages = [
         'ms_kelompok_id.required' => 'Pilih kelompok terlebih dahulu.',
@@ -112,10 +139,19 @@ class Edit extends Component
         'nama_generus.min'      => 'Nama minimal 3 karakter.',
         'nama_generus.max'      => 'Nama maksimal 150 karakter.',
 
+        'nomor_kartu.max'       => 'Nomor kartu maksimal 50 karakter.',
+
         'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih.',
         'jenis_kelamin.in'       => 'Jenis kelamin tidak valid.',
         'status_generus.required' => 'Status Sambung wajib dipilih.',
     ];
+
+    private function cleanNomorKartu($value): ?string
+    {
+        $value = trim((string) $value);
+
+        return $value === '' ? null : $value;
+    }
 
     public function updated($field)
     {
@@ -124,6 +160,8 @@ class Edit extends Component
 
     public function update()
     {
+        $this->nomor_kartu = $this->cleanNomorKartu($this->nomor_kartu);
+
         $validated = $this->validate();
 
         $this->ensureGenerusAccessible($this->generusId);
@@ -148,7 +186,7 @@ class Edit extends Component
 
             $this->emit('GenerusIndex');
             $this->resetInput();
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
 
             DB::rollBack();
 
@@ -162,6 +200,7 @@ class Edit extends Component
     {
         $this->ms_kelompok_id = '';
         $this->nama_generus   = '';
+        $this->nomor_kartu    = '';
         $this->nomor_telepon   = '';
         $this->tempat_lahir   = '';
         $this->tanggal_lahir  = '';

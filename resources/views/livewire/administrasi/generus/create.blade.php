@@ -82,6 +82,21 @@
                                     <small class="text-danger d-block mt-1">{{ $message }}</small>
                                 @enderror
                             </div>
+                            {{-- NOMOR KARTU --}}
+                            <div class="col-lg-6">
+                                <label class="form-label fw-semibold">Nomor Kartu</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="ri-bank-card-line"></i>
+                                    </span>
+                                    <input type="text" class="form-control" wire:model.defer="nomor_kartu"
+                                        maxlength="50" placeholder="Nomor kartu RFID Generus">
+                                </div>
+                                <div class="form-text">Opsional. Kosongkan jika kartu belum diterbitkan.</div>
+                                @error('nomor_kartu')
+                                    <small class="text-danger d-block mt-1">{{ $message }}</small>
+                                @enderror
+                            </div>
                         </div>
                     </div>
 
@@ -153,7 +168,7 @@
                     </div>
 
                     {{-- CATATAN TAMBAHAN --}}
-                    <div class="border rounded-4 p-3">
+                    <div class="border rounded-4 p-3 mb-3">
                         <div class="d-flex align-items-center gap-2 mb-3">
                             <div class="avatar-xs">
                                 <div class="avatar-title bg-warning-subtle text-warning rounded-circle">
@@ -169,6 +184,42 @@
                         @error('deskripsi')
                             <small class="text-danger d-block mt-1">{{ $message }}</small>
                         @enderror
+                    </div>
+
+                    {{-- AKUN LOGIN GENERUS --}}
+                    <div class="border-0 shadow-sm rounded-4 p-3 bg-body">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="avatar-xs">
+                                <div class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                                    <i class="ri-account-circle-line"></i>
+                                </div>
+                            </div>
+                            <h6 class="fw-semibold mb-0">Akun Login Generus</h6>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="buat_akun"
+                                wire:model="buat_akun">
+                            <label class="form-check-label fw-semibold" for="buat_akun">
+                                Buatkan akun login untuk Generus ini
+                            </label>
+                        </div>
+                        @error('buat_akun')
+                            <small class="text-danger d-block mt-1">{{ $message }}</small>
+                        @enderror
+
+                        @if ($buat_akun)
+                            <div class="alert alert-primary border-0 rounded-4 mt-3 mb-0">
+                                <div class="d-flex align-items-start gap-2">
+                                    <i class="ri-information-line fs-18 mt-1"></i>
+                                    <div class="small">
+                                        <div>Username awal menggunakan nickname Generus.</div>
+                                        <div>Password awal: <code>123456</code>.</div>
+                                        <div>Akun dapat mengganti username dan password setelah login.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
                     </div>
 
                 </div>

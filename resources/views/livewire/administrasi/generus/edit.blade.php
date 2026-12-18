@@ -82,6 +82,21 @@
                                     <small class="text-danger d-block mt-1">{{ $message }}</small>
                                 @enderror
                             </div>
+                            {{-- NOMOR KARTU --}}
+                            <div class="col-lg-6">
+                                <label class="form-label fw-semibold">Nomor Kartu</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="ri-bank-card-line"></i>
+                                    </span>
+                                    <input type="text" class="form-control" wire:model.defer="nomor_kartu"
+                                        maxlength="50" placeholder="Nomor kartu RFID Generus">
+                                </div>
+                                <div class="form-text">Kosongkan jika kartu belum diterbitkan atau ingin dikosongkan.</div>
+                                @error('nomor_kartu')
+                                    <small class="text-danger d-block mt-1">{{ $message }}</small>
+                                @enderror
+                            </div>
                         </div>
                     </div>
 

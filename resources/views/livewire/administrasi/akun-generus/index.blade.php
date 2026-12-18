@@ -313,12 +313,12 @@
                                             <i class="ri-user-add-line me-1"></i>Generate
                                         </button>
                                         @else
-                                        <button type="button" class="btn btn-soft-info btn-sm rounded-pill px-3"
+                                        <button type="button" class="btn btn-primary btn-sm rounded-pill px-3"
                                             data-bs-toggle="modal" data-bs-target="#ModalInfoAkunGenerus"
                                             wire:click="$emit('showAccountInfo', {{ $row->ms_generus_id }})">
-                                            <i class="ri-information-line me-1"></i>Info
+                                            <i class="ri-information-line me-1"></i>Detail
                                         </button>
-                                        <button type="button" class="btn btn-soft-warning btn-sm rounded-pill px-3"
+                                        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3"
                                             data-bs-toggle="modal" data-bs-target="#ModalKonfirmasiResetAkunGenerus"
                                             wire:click="$emit('prepareResetPassword', {{ $row->ms_generus_id }})">
                                             <i class="ri-lock-password-line me-1"></i>Reset Password

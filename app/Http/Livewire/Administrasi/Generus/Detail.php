@@ -20,7 +20,7 @@ class Detail extends Component
     {
         $this->ensureGenerusAccessible($generusId);
 
-        $this->generus = Generus::with('ms_kelompok.ms_desa')
+        $this->generus = Generus::with(['ms_kelompok.ms_desa', 'pengguna'])
             ->find($generusId);
 
         if (!$this->generus) {

@@ -111,6 +111,18 @@
                                     @endif
                                 </div>
                             </div>
+
+                            <div class="col-md-6">
+                                <div class="text-muted small mb-1">Nomor Kartu</div>
+                                <div class="fw-medium text-dark">
+                                    @if($generus->nomor_kartu)
+                                        <i class="ri-bank-card-line text-muted me-1"></i>
+                                        {{ $generus->nomor_kartu }}
+                                    @else
+                                        <span class="text-muted">Belum memiliki nomor kartu</span>
+                                    @endif
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -144,6 +156,68 @@
                         <div class="fw-medium text-dark lh-lg">
                             {{ $generus->deskripsi ?: 'Tidak ada deskripsi tambahan.' }}
                         </div>
+                    </div>
+
+                    {{-- INFORMASI AKUN LOGIN --}}
+                    @php($pengguna = $generus->pengguna)
+                    <div class="border-0 shadow-sm rounded-4 p-3 mb-3">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="avatar-xs">
+                                <div class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                                    <i class="ri-account-circle-line"></i>
+                                </div>
+                            </div>
+                            <h6 class="fw-semibold mb-0">Informasi Akun Login</h6>
+                        </div>
+
+                        @if ($pengguna)
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="text-muted small mb-1">Status Akun</div>
+                                    <span class="badge {{ $pengguna->is_active ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }} rounded-pill px-3 py-2">
+                                        {{ $pengguna->is_active ? 'Aktif' : 'Nonaktif' }}
+                                    </span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="text-muted small mb-1">Username</div>
+                                    <div class="fw-medium text-dark">
+                                        <code class="font-monospace">{{ $pengguna->username ?: '-' }}</code>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="text-muted small mb-1">Role</div>
+                                    <div class="fw-medium text-dark">
+                                        {{ $pengguna->peran ?: '-' }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="text-muted small mb-1">Status Password</div>
+                                    <div class="fw-medium {{ $pengguna->must_change_password ? 'text-warning' : 'text-success' }}">
+                                        {{ $pengguna->must_change_password ? 'Masih menggunakan password awal' : 'Password sudah diperbarui' }}
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="alert alert-light border rounded-4 mb-0">
+                                        <small class="text-muted">
+                                            Akun login terhubung ke data Generus ini melalui
+                                            <strong>ms_generus_id #{{ $generus->ms_generus_id }}</strong>.
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        @else
+                            <div class="d-flex align-items-center gap-2 text-muted">
+                                <i class="ri-information-line fs-18"></i>
+                                <span>
+                                    Status Akun: <strong>Belum memiliki akun</strong>.
+                                    Generus ini belum memiliki akun login.
+                                </span>
+                            </div>
+                        @endif
                     </div>
 
                     {{-- INFORMASI PEMBARUAN --}}
