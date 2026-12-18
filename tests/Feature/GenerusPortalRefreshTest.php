@@ -301,6 +301,20 @@ class GenerusPortalRefreshTest extends TestCase
             ->assertSee("window.addEventListener('alertify-message'", false);
     }
 
+    public function test_layout_portal_menyediakan_tombol_fullscreen(): void
+    {
+        [, , , $user] = $this->portalContext('Generus Fullscreen Layout');
+
+        $this->actingAs($user)
+            ->get(route('generus.dashboard'))
+            ->assertOk()
+            ->assertSee('id="portal-fullscreen-toggle"', false)
+            ->assertSee('ri-fullscreen-line', false)
+            ->assertSee('requestFullscreen()', false)
+            ->assertSee('exitFullscreen()', false)
+            ->assertSee('fullscreenchange', false);
+    }
+
     public function test_presensi_qr_tetap_dapat_digunakan_setelah_perubahan_portal(): void
     {
         [, $kelompok, $generus, $user] = $this->portalContext('Generus QR Refresh', [

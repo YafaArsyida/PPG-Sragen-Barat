@@ -105,6 +105,15 @@
             transform: translateY(-1px);
         }
 
+        .portal-icon-btn {
+            align-items: center;
+            display: inline-flex;
+            height: 34px;
+            justify-content: center;
+            padding: 0;
+            width: 34px;
+        }
+
         .avatar-initial {
             align-items: center;
             background: linear-gradient(135deg, rgba(64, 81, 137, .14), rgba(64, 81, 137, .06));
@@ -213,6 +222,12 @@
                     </div>
                     <div class="avatar-initial">{{ $portalInitial }}</div>
 
+                    <button type="button" id="portal-fullscreen-toggle"
+                        class="btn btn-light border-0 btn-sm rounded-circle portal-icon-btn"
+                        title="Layar penuh" aria-label="Layar penuh" aria-pressed="false">
+                        <i class="ri-fullscreen-line"></i>
+                    </button>
+
                     <form id="portal-logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                         @csrf
                     </form>
@@ -319,6 +334,73 @@
             alertify.set('notifier', 'position', 'top-right');
             alertify.message(event.detail.message);
         });
+
+        (function () {
+            const button = document.getElementById('portal-fullscreen-toggle');
+
+            if (!button) {
+                return;
+            }
+
+            const fullscreenElement = () => document.fullscreenElement
+                || document.webkitFullscreenElement
+                || document.msFullscreenElement;
+
+            const isSupported = document.fullscreenEnabled
+                || document.webkitFullscreenEnabled
+                || document.msFullscreenEnabled;
+
+            if (!isSupported) {
+                button.classList.add('d-none');
+                return;
+            }
+
+            const updateButton = () => {
+                const isFullscreen = Boolean(fullscreenElement());
+                const icon = button.querySelector('i');
+                const label = isFullscreen ? 'Keluar dari layar penuh' : 'Layar penuh';
+
+                if (icon) {
+                    icon.className = isFullscreen ? 'ri-fullscreen-exit-line' : 'ri-fullscreen-line';
+                }
+
+                button.title = label;
+                button.setAttribute('aria-label', label);
+                button.setAttribute('aria-pressed', isFullscreen ? 'true' : 'false');
+            };
+
+            button.addEventListener('click', async () => {
+                try {
+                    if (fullscreenElement()) {
+                        if (document.exitFullscreen) {
+                            await document.exitFullscreen();
+                        } else if (document.webkitExitFullscreen) {
+                            document.webkitExitFullscreen();
+                        } else if (document.msExitFullscreen) {
+                            document.msExitFullscreen();
+                        }
+                    } else {
+                        const target = document.documentElement;
+
+                        if (target.requestFullscreen) {
+                            await target.requestFullscreen();
+                        } else if (target.webkitRequestFullscreen) {
+                            target.webkitRequestFullscreen();
+                        } else if (target.msRequestFullscreen) {
+                            target.msRequestFullscreen();
+                        }
+                    }
+                } catch (error) {
+                    updateButton();
+                }
+            });
+
+            ['fullscreenchange', 'webkitfullscreenchange', 'MSFullscreenChange'].forEach(eventName => {
+                document.addEventListener(eventName, updateButton);
+            });
+
+            updateButton();
+        })();
     </script>
 </body>
 
