@@ -476,7 +476,7 @@ class AkunGenerusBulkTest extends TestCase
         $this->assertTrue(Hash::check('123456', $account->password));
     }
 
-    public function test_akun_baru_wajib_mengganti_password_sebelum_mengakses_portal(): void
+    public function test_akun_baru_dengan_password_default_tetap_dapat_mengakses_portal(): void
     {
         $desa = $this->makeDesa('Desa Wajib Ganti');
         $kelompok = $this->makeKelompok($desa, 'Kelompok Wajib Ganti');
@@ -488,27 +488,33 @@ class AkunGenerusBulkTest extends TestCase
         $this->post(route('login.authenticate'), [
             'email' => $credentials[0]['username'],
             'password' => '123456',
-        ])->assertRedirect(route('generus.pengaturan-akun'));
+        ])->assertRedirect(route('generus.dashboard'));
 
         $this->assertAuthenticatedAs($account);
 
         $this->get(route('generus.dashboard'))
-            ->assertRedirect(route('generus.pengaturan-akun'));
+            ->assertOk()
+            ->assertSee($generus->nama_generus);
+
+        $this->get(route('generus.riwayat'))
+            ->assertOk();
 
         $this->get(route('generus.pengaturan-akun'))
             ->assertOk()
-            ->assertSee('Wajib mengganti password');
+            ->assertSee('password awal')
+            ->assertDontSee('123456');
 
-        $component = Livewire::test(Dashboard::class);
-        $this->assertNotNull($component->lastResponse->exception);
-        $this->assertSame(403, $component->lastResponse->exception->getStatusCode());
+        Livewire::test(Dashboard::class)
+            ->assertOk()
+            ->assertSee($generus->nama_generus);
 
         Livewire::test(PengaturanAkun::class)
             ->set('current_password', '123456')
             ->set('password', 'PasswordBaru123')
             ->set('password_confirmation', 'PasswordBaru123')
             ->call('updatePassword')
-            ->assertHasNoErrors();
+            ->assertHasNoErrors()
+            ->assertDispatchedBrowserEvent('alertify-success', ['message' => 'Password berhasil diubah.']);
 
         $this->get(route('generus.dashboard'))
             ->assertOk()
@@ -531,7 +537,7 @@ class AkunGenerusBulkTest extends TestCase
         $this->actingAs($account)
             ->get(route('generus.pengaturan-akun'))
             ->assertOk()
-            ->assertDontSee('Wajib mengganti password');
+            ->assertDontSee('password awal');
     }
 
     public function test_generus_tidak_dapat_mengubah_role_atau_relasi_identitas_akun(): void

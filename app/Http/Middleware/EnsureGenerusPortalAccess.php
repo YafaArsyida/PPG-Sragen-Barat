@@ -38,7 +38,6 @@ class EnsureGenerusPortalAccess
 
         $hasGenerus = $user->generus()->exists();
         $isInvalidPage = $request->routeIs('generus.akun-tidak-valid');
-        $isAccountSettingsPage = $request->routeIs('generus.pengaturan-akun');
 
         if (! $hasGenerus && ! $isInvalidPage) {
             if ($request->expectsJson()) {
@@ -50,18 +49,6 @@ class EnsureGenerusPortalAccess
             }
 
             return redirect()->route('generus.akun-tidak-valid');
-        }
-
-        if ($hasGenerus && (bool) $user->must_change_password && ! $isAccountSettingsPage) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'status' => 'error',
-                    'code' => 'password_change_required',
-                    'message' => 'Anda wajib mengganti password terlebih dahulu.',
-                ], 403);
-            }
-
-            return redirect()->route('generus.pengaturan-akun');
         }
 
         if ($hasGenerus && $isInvalidPage) {

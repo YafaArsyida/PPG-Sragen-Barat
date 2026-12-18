@@ -65,10 +65,10 @@
         ->implode(',');
 @endphp
 
-<div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+<div class="portal-page-head">
     <div>
-        <h5 class="fw-bold mb-1">Scan Presensi</h5>
-        <div class="text-muted fs-13">Pindai QR kegiatan untuk mencatat kehadiran Anda.</div>
+        <h5 class="portal-page-title">Scan Presensi</h5>
+        <div class="portal-page-subtitle">Pindai QR kegiatan untuk mencatat kehadiran Anda.</div>
     </div>
     <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
         <i class="ri-qr-scan-2-line me-1"></i>QR
@@ -81,19 +81,23 @@
     data-allowed-origins="{{ $allowedOrigins }}"
     data-csrf="{{ csrf_token() }}">
 
-    <div id="qr-https-warning" class="alert alert-warning border-0 rounded-4 fs-13 d-none">
-        <i class="ri-shield-keyhole-line me-1"></i>
-        Aplikasi harus diakses melalui HTTPS agar kamera dapat digunakan. Silakan buka halaman ini
-        menggunakan alamat <strong>https://</strong>.
+    <div id="qr-https-warning" class="portal-soft-card mb-3 d-none" style="background-color: #fff8e6;">
+        <div class="card-body p-3 fs-13 text-warning-emphasis">
+            <i class="ri-shield-keyhole-line me-1"></i>
+            Aplikasi harus diakses melalui HTTPS agar kamera dapat digunakan. Silakan buka halaman ini
+            menggunakan alamat <strong>https://</strong>.
+        </div>
     </div>
 
-    <div id="qr-browser-warning" class="alert alert-danger border-0 rounded-4 fs-13 d-none">
-        <i class="ri-error-warning-line me-1"></i>
-        Browser ini tidak mendukung akses kamera. Gunakan browser modern seperti Chrome, Safari, atau
-        Firefox terbaru.
+    <div id="qr-browser-warning" class="portal-soft-card mb-3 d-none" style="background-color: #fdeceb;">
+        <div class="card-body p-3 fs-13 text-danger-emphasis">
+            <i class="ri-error-warning-line me-1"></i>
+            Browser ini tidak mendukung akses kamera. Gunakan browser modern seperti Chrome, Safari, atau
+            Firefox terbaru.
+        </div>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="portal-soft-card mb-3">
         <div class="card-body p-3 p-md-4">
             <div class="qr-reader-wrap mb-3">
                 <div id="qr-reader-placeholder" class="qr-reader-placeholder">
@@ -110,10 +114,12 @@
                 Arahkan kamera ke QR kegiatan...
             </div>
 
-            <div id="qr-result-error" class="alert alert-danger border-0 rounded-4 fs-13 mb-3 d-none"
-                role="alert">
-                <i class="ri-error-warning-line me-1"></i>
-                <span id="qr-result-error-message"></span>
+            <div id="qr-result-error" class="portal-soft-card mb-3 d-none" role="alert"
+                style="background-color: #fdeceb;">
+                <div class="card-body p-3 fs-13 text-danger-emphasis">
+                    <i class="ri-error-warning-line me-1"></i>
+                    <span id="qr-result-error-message"></span>
+                </div>
             </div>
 
             <div id="qr-success-card" class="border rounded-4 p-3 mb-3 d-none">
@@ -175,14 +181,16 @@
         </div>
     </div>
 
-    <div class="alert alert-light border rounded-4 mb-0 fs-13">
-        <div class="fw-semibold mb-1"><i class="ri-information-line me-1"></i>Panduan</div>
-        <ul class="mb-0 ps-3">
-            <li>Pastikan izin kamera diizinkan pada browser.</li>
-            <li>Arahkan kamera belakang ke QR kegiatan yang ditampilkan pengurus.</li>
-            <li>Pastikan Anda sudah login dengan akun Generus yang terdaftar sebagai peserta.</li>
-            <li>Kamera akan berhenti otomatis setelah QR terbaca atau saat Anda menekan Hentikan.</li>
-        </ul>
+    <div class="portal-soft-card mb-0">
+        <div class="card-body p-3 fs-13 portal-muted">
+            <div class="fw-semibold mb-1 text-body"><i class="ri-information-line me-1"></i>Panduan</div>
+            <ul class="mb-0 ps-3">
+                <li>Pastikan izin kamera diizinkan pada browser.</li>
+                <li>Arahkan kamera belakang ke QR kegiatan yang ditampilkan pengurus.</li>
+                <li>Pastikan Anda sudah login dengan akun Generus yang terdaftar sebagai peserta.</li>
+                <li>Kamera akan berhenti otomatis setelah QR terbaca atau saat Anda menekan Hentikan.</li>
+            </ul>
+        </div>
     </div>
 </div>
 

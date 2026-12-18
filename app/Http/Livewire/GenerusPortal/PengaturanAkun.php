@@ -8,6 +8,7 @@ use App\Services\UsernameGenerator;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 
 class PengaturanAkun extends Component
@@ -26,6 +27,12 @@ class PengaturanAkun extends Component
 
     public $passwordSuccessMessage = '';
 
+    public $showCurrentPassword = false;
+
+    public $showPassword = false;
+
+    public $showPasswordConfirmation = false;
+
     public function mount(): void
     {
         $this->username = (string) (auth()->user()->username ?? '');
@@ -42,26 +49,34 @@ class PengaturanAkun extends Component
         $normalized = UsernameGenerator::normalize($this->username);
         $this->username = $normalized ?? '';
 
-        $validated = $this->validate([
-            'username' => [
-                'required',
-                'string',
-                'max:'.UsernameGenerator::MAX_LENGTH,
-                function ($attribute, $value, $fail) use ($user) {
-                    $exists = User::query()
-                        ->whereRaw('LOWER(username) = ?', [strtolower((string) $value)])
-                        ->where('ms_pengguna_id', '!=', $user->ms_pengguna_id)
-                        ->exists();
+        try {
+            $validated = $this->validate([
+                'username' => [
+                    'required',
+                    'string',
+                    'max:'.UsernameGenerator::MAX_LENGTH,
+                    'regex:/^[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?$/',
+                    function ($attribute, $value, $fail) use ($user) {
+                        $exists = User::query()
+                            ->whereRaw('LOWER(username) = ?', [strtolower((string) $value)])
+                            ->where('ms_pengguna_id', '!=', $user->ms_pengguna_id)
+                            ->exists();
 
-                    if ($exists) {
-                        $fail('Username sudah digunakan.');
-                    }
-                },
-            ],
-        ], [
-            'username.required' => 'Username wajib diisi dan harus mengandung huruf atau angka.',
-            'username.max' => 'Username maksimal '.UsernameGenerator::MAX_LENGTH.' karakter.',
-        ]);
+                        if ($exists) {
+                            $fail('Username sudah digunakan.');
+                        }
+                    },
+                ],
+            ], [
+                'username.required' => 'Username wajib diisi dan harus mengandung huruf atau angka.',
+                'username.max' => 'Username maksimal '.UsernameGenerator::MAX_LENGTH.' karakter.',
+                'username.regex' => 'Username hanya boleh berisi huruf, angka, titik, garis bawah, atau tanda hubung.',
+            ]);
+        } catch (ValidationException $e) {
+            $this->notifyError('Username gagal diperbarui. Periksa kembali data yang dimasukkan.');
+
+            throw $e;
+        }
 
         try {
             DB::table('ms_pengguna')
@@ -73,6 +88,7 @@ class PengaturanAkun extends Component
         } catch (QueryException $e) {
             if ($this->isDuplicateKey($e)) {
                 $this->addError('username', 'Username sudah digunakan.');
+                $this->notifyError('Username sudah digunakan.');
 
                 return;
             }
@@ -83,6 +99,7 @@ class PengaturanAkun extends Component
         $user->refresh();
         $this->username = (string) $user->username;
         $this->usernameSuccessMessage = 'Username berhasil diubah.';
+        $this->notifySuccess('Username berhasil diubah.');
     }
 
     public function updatePassword(): void
@@ -93,24 +110,32 @@ class PengaturanAkun extends Component
         $this->resetErrorBag(['current_password', 'password']);
         $this->passwordSuccessMessage = '';
 
-        $this->validate([
-            'current_password' => ['required'],
-            'password' => ['required', 'string', 'min:6', 'confirmed'],
-        ], [
-            'current_password.required' => 'Password lama wajib diisi.',
-            'password.required' => 'Password baru wajib diisi.',
-            'password.min' => 'Password baru minimal 6 karakter.',
-            'password.confirmed' => 'Konfirmasi password tidak cocok.',
-        ]);
+        try {
+            $this->validate([
+                'current_password' => ['required'],
+                'password' => ['required', 'string', 'min:6', 'confirmed'],
+            ], [
+                'current_password.required' => 'Password lama wajib diisi.',
+                'password.required' => 'Password baru wajib diisi.',
+                'password.min' => 'Password baru minimal 6 karakter.',
+                'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            ]);
+        } catch (ValidationException $e) {
+            $this->notifyError('Password gagal diperbarui. Periksa kembali data yang dimasukkan.');
+
+            throw $e;
+        }
 
         if (! Hash::check((string) $this->current_password, (string) $user->password)) {
             $this->addError('current_password', 'Password lama tidak sesuai.');
+            $this->notifyError('Password lama tidak sesuai.');
 
             return;
         }
 
         if (Hash::check((string) $this->password, (string) $user->password)) {
             $this->addError('password', 'Password baru harus berbeda dari password lama.');
+            $this->notifyError('Password baru harus berbeda dari password lama.');
 
             return;
         }
@@ -128,7 +153,21 @@ class PengaturanAkun extends Component
         $this->current_password = '';
         $this->password = '';
         $this->password_confirmation = '';
+        $this->showCurrentPassword = false;
+        $this->showPassword = false;
+        $this->showPasswordConfirmation = false;
         $this->passwordSuccessMessage = 'Password berhasil diubah.';
+        $this->notifySuccess('Password berhasil diubah.');
+    }
+
+    private function notifySuccess(string $message): void
+    {
+        $this->dispatchBrowserEvent('alertify-success', ['message' => $message]);
+    }
+
+    private function notifyError(string $message): void
+    {
+        $this->dispatchBrowserEvent('alertify-error', ['message' => $message]);
     }
 
     private function isDuplicateKey(QueryException $e): bool
