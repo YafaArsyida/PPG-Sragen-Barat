@@ -4,7 +4,6 @@ namespace App\Http\Livewire\GenerusPortal;
 
 use App\Http\Livewire\Concerns\AuthorizesGenerusPortal;
 use App\Models\PresensiKegiatanGenerus;
-use Carbon\Carbon;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -13,29 +12,43 @@ class Riwayat extends Component
     use AuthorizesGenerusPortal;
     use WithPagination;
 
+    public const PERIODE_OPTIONS = ['1', '3', '6'];
+
+    public const STATUS_OPTIONS = ['', 'hadir', 'izin'];
+
     protected $paginationTheme = 'bootstrap';
 
-    public $bulan = '';
+    public $search = '';
+
+    public $periode = '6';
 
     public $status = '';
 
     public function updating($property): void
     {
-        if (in_array($property, ['bulan', 'status'], true)) {
+        if (in_array($property, ['search', 'periode', 'status'], true)) {
             $this->resetPage();
         }
     }
 
-    public function updatedBulan(): void
+    public function updatedPeriode(): void
     {
-        if ($this->bulan !== '' && ! preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $this->bulan)) {
-            $this->bulan = '';
+        if (! in_array((string) $this->periode, self::PERIODE_OPTIONS, true)) {
+            $this->periode = '6';
+        }
+    }
+
+    public function updatedStatus(): void
+    {
+        if (! in_array((string) $this->status, self::STATUS_OPTIONS, true)) {
+            $this->status = '';
         }
     }
 
     public function resetFilter(): void
     {
-        $this->bulan = '';
+        $this->search = '';
+        $this->periode = '6';
         $this->status = '';
         $this->resetPage();
     }
@@ -44,26 +57,33 @@ class Riwayat extends Component
     {
         $generus = $this->portalGenerus();
 
+        $periode = in_array((string) $this->periode, self::PERIODE_OPTIONS, true)
+            ? (int) $this->periode
+            : 6;
+
+        $tanggalMulai = now()
+            ->subMonthsNoOverflow($periode)
+            ->toDateString();
+        $tanggalAkhir = now()->toDateString();
+
         $query = PresensiKegiatanGenerus::query()
             ->with([
                 'ms_kegiatan_generus.ms_kelompok',
                 'ms_kegiatan_generus.ms_desa',
                 'ms_kegiatan_generus.ms_daerah',
             ])
-            ->where('ms_generus_id', $generus->ms_generus_id);
+            ->where('ms_generus_id', $generus->ms_generus_id)
+            ->whereBetween('tanggal_presensi', [$tanggalMulai, $tanggalAkhir]);
 
-        if (preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', (string) $this->bulan)) {
-            $awalBulan = Carbon::createFromFormat('Y-m-d', $this->bulan.'-01')
-                ->startOfMonth()
-                ->toDateString();
-            $akhirBulan = Carbon::createFromFormat('Y-m-d', $this->bulan.'-01')
-                ->endOfMonth()
-                ->toDateString();
+        $search = trim((string) $this->search);
 
-            $query->whereBetween('tanggal_presensi', [$awalBulan, $akhirBulan]);
+        if ($search !== '') {
+            $query->whereHas('ms_kegiatan_generus', function ($kegiatanQuery) use ($search) {
+                $kegiatanQuery->where('nama_kegiatan', 'like', '%'.$search.'%');
+            });
         }
 
-        if (in_array($this->status, ['hadir', 'izin', 'alpha'], true)) {
+        if (in_array((string) $this->status, ['hadir', 'izin'], true)) {
             $query->where('status_hadir', $this->status);
         }
 

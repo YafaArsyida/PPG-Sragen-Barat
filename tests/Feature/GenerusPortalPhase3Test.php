@@ -190,12 +190,13 @@ class GenerusPortalPhase3Test extends TestCase
             ->assertSee('Kegiatan Riwayat Hadir')
             ->assertSee('Kegiatan Riwayat Izin')
             ->assertDontSee('Kegiatan Riwayat Lain')
-            ->set('bulan', substr($bulanIni, 0, 7))
+            ->set('search', 'Hadir')
             ->assertSee('Kegiatan Riwayat Hadir')
             ->assertDontSee('Kegiatan Riwayat Izin')
+            ->set('search', '')
             ->set('status', 'izin')
             ->assertDontSee('Kegiatan Riwayat Hadir')
-            ->assertDontSee('Kegiatan Riwayat Izin');
+            ->assertSee('Kegiatan Riwayat Izin');
 
         $this->actingAs($userLain);
 

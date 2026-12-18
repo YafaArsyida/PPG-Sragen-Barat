@@ -89,7 +89,7 @@
             </div>
             {{-- STATUS --}}
             <div class="col-xxl-2 col-lg-2 col-sm-6">
-                <label class="form-label  fw-semibold">
+                <label class="form-label fw-semibold">
                     Status Sambung
                 </label>
                 <select class="form-select" wire:model="status_generus">
@@ -105,7 +105,7 @@
                 </select>
             </div>
             <div class="col-xxl-2 col-lg-2 col-sm-6">
-                <label class="form-label  fw-semibold">
+                <label class="form-label fw-semibold">
                     Gender
                 </label>
                 <select class="form-select" wire:model="gender">
